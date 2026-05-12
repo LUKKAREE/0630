@@ -1,0 +1,995 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อุปกรณ์ให้เช่าทั้งหมด | CAMP PA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #8ba53e;
+            --green-dark: #4a6741;
+            --bg-cream: #f5f1e8;
+            --gold: #d4a742;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background-color: var(--bg-cream); color: #333; }
+ /* ===== NAVBAR ===== */
+        nav {
+            background: var(--green-primary); 
+            padding: 0 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-logo img { height: 45px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+        .nav-links a { 
+            color: white !important; 
+            text-decoration: none !important; 
+            font-size: 0.9rem; 
+            font-weight: 300; 
+            transition: 0.3s;
+        }
+        .nav-links a:hover { opacity: 0.8; }
+
+        .user-profile { display: flex; align-items: center; gap: 10px; }
+        .nav-icon { height: 20px; cursor: pointer; }
+        .avatar { height: 30px; border-radius: 50%; }
+
+
+        /* HEADER SECTION */
+        .catalog-header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1496080174650-637e3f22fa03?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* MAIN LAYOUT */
+        .catalog-container {
+            display: flex;
+            padding: 50px 10%;
+            gap: 30px;
+        }
+
+        /* SIDEBAR FILTER */
+        .filter-sidebar {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .filter-group { margin-bottom: 25px; }
+        .filter-group h4 { margin-bottom: 15px; color: var(--green-dark); border-bottom: 2px solid var(--bg-cream); padding-bottom: 5px; }
+        .filter-group label { display: block; margin-bottom: 10px; font-size: 0.9rem; cursor: pointer; }
+        .filter-group input { margin-right: 10px; }
+
+        /* PRODUCT DISPLAY */
+        .product-display { flex: 3; }
+        .sort-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+         /* ===== PRODUCT GRID ===== */
+        .container { padding: 60px 10%; }
+        .section-title { text-align: center; font-size: 2.2rem; color: #4b3621; margin-bottom: 40px; }
+        
+        .product-grid {
+            display: grid !important;
+            /* บังคับให้แบ่ง 3 คอลัมน์แน่นอน */
+            grid-template-columns: repeat(3, 1fr) !important; 
+            gap: 30px !important;
+            width: 100% !important;
+            align-items: start !important;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            position: relative; /* สำคัญมาก: เพื่อเป็นฐานให้ตัวรายละเอียดลอยทับได้แม่นยำ */
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+            height: fit-content; /* ให้การ์ดสูงแค่พอดีกับข้อมูลหลัก ไม่ยาวตามรายละเอียด */
+            overflow: visible !important; /* เพิ่มบรรทัดนี้เพื่อเปิดทางให้ของที่ลอย (Absolute) แสดงออกมา */
+            z-index: 1; /* ตั้งค่าเริ่มต้นไว้ต่ำๆ */
+            
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .product-image { width: 100%; height: 220px; padding: 20px; background: #fff; }
+        .product-image img { width: 100%; height: 100%; object-fit: contain; }
+        .product-info { padding: 25px; text-align: center; position: relative; padding-bottom: 45px; }
+        .product-info h3 { font-size: 1.2rem; margin-bottom: 5px; color: #444; }
+        .product-info p { color: var(--green-dark); font-weight: 500; font-size: 1.1rem; }
+        .btn-rent {
+            background: var(--gold); color: white; border: none;
+            padding: 10px 30px; border-radius: 20px; margin-top: 15px; cursor: pointer;
+            transition: 0.3s; width: 100%;
+        }
+        .btn-rent:hover { background: #b88f36; }
+
+        .details-toggle {
+            background: #fdfdfd; padding: 12px; font-size: 0.85rem;
+            color: #888; cursor: pointer; border-top: 1px solid #eee; text-align: center;
+        }
+
+       .details-content {
+            /* 1. สั่งให้ลอยออกมาจากแถวปกติ */
+            position: absolute; 
+            top: 100%;       /* ให้เริ่มลอยต่อจากขอบล่างของปุ่มรายละเอียด */
+            left: 0;
+            width: 100%;
+            
+            /* 2. การตกแต่งให้ดูเหมือนลอยทับ */
+            background: white;
+            z-index: 100;     /* ให้มั่นใจว่ามันลอยอยู่เหนือสินค้าตัวล่าง */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15); /* เพิ่มเงาให้ดูมีมิติว่าลอยอยู่ */
+            border-radius: 0 0 20px 20px; /* มนเฉพาะมุมล่างให้เข้ากับรูปทรงกล่อง */
+            
+            /* 3. การซ่อน/แสดง (คงเดิม) */
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        /* เมื่อมีการสั่งเปิด (show) */
+        .details-content.show {
+            max-height: 400px !important; /* กำหนดความสูงสูงสุดที่ยอมให้ลอยทับได้ */
+            overflow-y: auto !important;  /* ถ้าเนื้อหายาวเกิน 400px ให้เกิด Scroll bar ข้างในกล่อง */
+            border-top: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .details-content.show { max-height: 1000px; }
+        .inner-padding { padding: 20px; }
+
+       /* ===== FOOTER ===== */
+        footer { background: #2d1e12; color: #b5a491; padding: 80px 10% 40px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 25px; font-size: 1.1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; font-size: 0.9rem; transition: 0.3s; cursor: pointer; }
+        .footer-col li:hover { color: white; padding-left: 5px; }
+        .footer-brand { 
+            text-align: center; margin-top: 60px; padding-top: 30px; 
+            border-top: 1px solid rgba(255,255,255,0.05); font-weight: 700; font-size: 1.5rem; color: #4a3621;
+        }
+            /* ล้างสีน้ำเงินและขีดเส้นใต้ของลิงก์ใน Footer */
+    .footer-col ul li a {
+        color: inherit; /* ใช้สีตามสีของตัวแม่ (footer-col) */
+        text-decoration: none; /* เอาขีดเส้นใต้ออก */
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    /* เมื่อเอาเมาส์ไปวาง ให้เปลี่ยนเป็นสีขาวเหมือนเดิม */
+    .footer-col li:hover a {
+        color: white;
+    }
+
+        .inner-padding {
+        padding: 20px;
+        word-wrap: break-word; /* ป้องกันข้อความยาวๆ ทะลุกล่อง */
+        overflow-wrap: break-word;
+        }
+
+        /* ปรับแต่งสถานะคงเหลือให้จิ๋วลงทั้งแถว */
+        .stock-status {
+            position: absolute !important;
+            bottom: 12px !important;
+            right: 20px !important;
+            
+            /* ใช้หน่วย px เพื่อให้เห็นความต่างชัดเจน และใส่ !important เพื่อบังคับ */
+            font-size: 15px !important; 
+            
+            color: #a0a0a0 !important;
+            margin: 0 !important;
+            font-weight: 300 !important;
+            line-height: 1 !important; /* บีบระยะบรรทัดไม่ให้กินพื้นที่ */
+        }
+
+        /* ส่วนตัวเลข ให้เล็กตามตัวหนังสือข้างหน้า */
+        .stock-count {
+            font-size: 15px !important;
+            color: #a0a0a0 !important;
+            font-weight: 300 !important;
+        }
+
+    </style>
+</head>
+<body>
+    
+    
+   <nav>
+    <div class="nav-logo">
+        <a href="Home.html"><img src="/icon/โลโก้.png" alt="CAMP PA"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="Home.html">หน้าแรก</a></li>
+        <li><a href="rental.html">อุปกรณ์ให้เช่า</a></li>
+        <li><a href="Home.html#how-to-rent">วิธีการเช่า</a></li>   <!-- เพิ่ม Home.html# -->
+        <li><a href="Home.html#about-us">เกี่ยวกับเรา</a></li> 
+        
+        <li id="guest-menu" style="display:none;">
+            <a href="login.html">เข้าสู่ระบบ</a>
+        </li>
+        
+        <li id="user-menu" style="display:none;">
+            <div class="user-profile" style="display:flex; align-items:center; gap:10px;">
+                <img src="/icon/message.png" class="nav-icon" alt="Chat" onclick="toggleChat()" style="cursor:pointer; width:22px;">
+                <a href="Booking.html#profile" title="ข้อมูลส่วนตัว"><img src="/icon/User.png" class="avatar" alt="User" style="width:30px; height:30px; border-radius:50%; cursor:pointer;"></a> 
+                <span id="display-username" style="color:white; font-weight:bold;">ชื่อผู้เช่า</span>
+                <a href="javascript:void(0)" onclick="handleLogout()" style="color:#ff4d4d; font-size:0.75rem; text-decoration:none; margin-left:5px;">[ออกจากระบบ]</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+    <div class="catalog-header">
+        <h1>อุปกรณ์แคมป์ปิ้งทั้งหมด</h1>
+        <p>เลือกอุปกรณ์ที่ใช่ แล้วออกไปสัมผัสธรรมชาติกัน</p>
+    </div>
+
+    <div class="catalog-container">
+        <aside class="filter-sidebar">
+            <div class="filter-group">
+                <h4>หมวดหมู่</h4>
+                <label><input type="checkbox" class="filter-checkbox" value="all" checked> ทั้งหมด</label>
+        <label><input type="checkbox" class="filter-checkbox" value="tent"> เต็นท์และอุปกรณ์กำบัง</label>
+        <label><input type="checkbox" class="filter-checkbox" value="sleeping"> อุปกรณ์สำหรับนอน</label>
+        <label><input type="checkbox" class="filter-checkbox" value="power"> อุปกรณ์ไฟฟ้า</label>
+        <label><input type="checkbox" class="filter-checkbox" value="kitchen"> อุปกรณ์ทำครัว</label>
+            </div>
+            <div class="filter-group">
+                <h4>ช่วงราคา (บาท)</h4>
+                <input type="range" id="price-slider" min="0" max="2000" value="2000" style="width: 100%;">
+                <div style="display:flex; justify-content: space-between; font-size: 0.8rem; margin-top: 10px;">
+                    <span>0</span>
+                    <span id="price-limit">2,000+</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="product-display">
+            <div class="sort-bar">
+                <span>
+                    แสดงสินค้า 1-<span id="current-count">9</span> 
+                    จากทั้งหมด <span id="total-count">24</span> รายการ
+                </span>
+                <select id="sort-select" style="padding: 5px; border-radius: 5px;">
+                <option value="popular">เรียงตาม: ยอดนิยม</option>
+                <option value="low-to-high">ราคา: น้อยไปมาก</option>
+                <option value="high-to-low">ราคา: มากไปน้อย</option>
+                </select>
+
+            </div>
+
+        <div class="product-grid" id="product-grid">
+            <div class="product-card" data-category="tent" data-price="750">
+                <div class="product-image"><img src="/icon/TENT.jpg" alt="Tent"></div>
+                <div class="product-info">
+                    <h3>MODOFOเต็นท์ออโต้ (พักได้ 4-6 คน)</h3>
+                    <p>750บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">1</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ระบบกางอัตโนมัติ (Instant Setup):</strong><p> กางง่ายและเก็บไวภายในไม่กี่นาที เหมาะสำหรับมือใหม่และผู้ที่ต้องการความสะดวก</p>
+                        <strong>พื้นที่กว้างขวาง:</strong><p>ขนาด 200 x 200 x 145 ซม. พื้นที่ภายในโปร่งสบาย พักผ่อนได้เต็มที่</p>
+                        <strong>ระบายอากาศดีเยี่ยม:</strong><p>มาพร้อมหน้าต่างและประตูมุ้งความหนาแน่นสูง กันยุงและแมลงได้ 100% โดยที่อากาศยังถ่ายเทสะดวก</p>
+                        <strong>กันน้ำ & กันแดด:</strong><p>วัสดุผ้ากันน้ำคุณภาพสูง ทนทานต่อสภาพอากาศภายนอก</p>
+                        <strong>พกพาสะดวก:</strong><p>น้ำหนักเบาเพียง 1.8 กก. มาพร้อมกระเป๋าจัดเก็บที่ทนทาน พกพาไปได้ทุกที่</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ตัวเต็นท์ระบบออโต้ x1</p>
+                        <p>• สมอบกสำหรับยึดพื้น x1 ชุด</p>
+                        <p>• กระเป๋าสำหรับพกพา x1</p>
+
+                    </div>
+                </div>
+            </div>
+        
+
+            <div class="product-card" data-category="tent" data-price="450">
+                <div class="product-image"><img src="/icon/TENT2.png" alt="Tent"></div>
+                <div class="product-info">
+                    <h3>เต็นท์ออโต้ Forest Green (กันน้ำ & กางไวใน 3 วินาที)</h3>
+                    <p>450บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">3</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ระบบ Instant Setup: </strong><p> กางอัตโนมัติด้วยโครงสร้างข้อต่อพิเศษ เพียงแค่ดึงขึ้นเต็นท์จะกางออกทันที ไม่ต้องเสียเวลาต่อเสาให้ยุ่งยาก</p>
+                        <strong>พื้นที่ใช้งาน (3-4 คน): </strong><p>ออกแบบมาให้มีพื้นที่ใช้สอยภายในกว้างขวาง เหมาะสำหรับการพักผ่อนแบบกลุ่มหรือครอบครัว</p>
+                        <strong>การระบายอากาศแบบ 360 องศา:</strong><p>มีประตูและหน้าต่างบานใหญ่พร้อมมุ้งกันแมลงรอบทิศทาง ทำให้อากาศถ่ายเทสะดวก ไม่ร้อนอบอ้าวแม้ในเวลากลางวัน</p>
+                        <strong>วัสดุป้องกันแสงแดด UPF30+: </strong><p>เคลือบสารป้องกันรังสียูวี ช่วยลดความร้อนภายในเต็นท์และปกป้องผิวจากแสงแดด</p>
+                        <strong>ประสิทธิภาพการกันน้ำ: </strong><p>ผ้าเต็นท์เคลือบสารกันน้ำพิเศษพร้อมซีลตะเข็บอย่างดี ช่วยให้คุณมั่นใจแม้ในวันที่มีฝนตก</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• เต็นท์ระบบออโต้ Forest Green x1</p>
+                        <p>• ชุดสมอบกและเชือกยึดลม x1 ชุด</p>
+                        <p>• กระเป๋าเก็บเต็นท์แบบพกพา x1</p>
+
+                    </div>
+                </div>
+            </div>
+
+         <div class="product-card" data-category="tent" data-price="300">
+                <div class="product-image"><img src="/icon/TENT1.png" alt="Tent"></div>
+                <div class="product-info">
+                    <h3>เต็นท์โดมเขียวมรกต (รุ่นเฉลียงกว้าง & กันลมแรง)</h3>
+                    <p>300บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">5</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ดีไซน์พื้นที่ขยายพิเศษ: </strong><p> มาพร้อมเสาค้ำเฉลียงด้านหน้า สร้างพื้นที่นั่งเล่นและบังแดดหน้าเต็นท์ได้โดยไม่ต้องกางฟลายชีทเพิ่ม</p>
+                        <strong>โครงสร้างวัสดุพรีเมียม: </strong><p>เสาไฟเบอร์กลาสคุณภาพสูง แข็งแรงทนทาน แต่น้ำหนักเบา ออกแบบมาให้ทนต่อแรงลมในพื้นที่โล่งได้ดีเยี่ยม</p>
+                        <strong>ระบบระบายอากาศอัจฉริยะ: </strong><p>หน้าต่างบานใหญ่รอบด้านพร้อมมุ้งกันแมลงเกรดละเอียด ช่วยให้ลมถ่ายเทได้ดี ไม่ร้อนชื้น และป้องกันแมลงตัวเล็กได้ 100%</p>
+                        <strong>คุณสมบัติผ้ากันฝุ่นและกันน้ำ:  </strong><p>เคลือบสารพิเศษที่ช่วยให้ทำความสะอาดง่าย กันฝุ่นเกาะ และกันน้ำฝนได้ดี เหมาะกับทุกสภาพอากาศในเมืองไทย</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ตัวเต็นท์พรีเมียม x1</p>
+                        <p>• ชุดเสาค้ำเฉลียงด้านหน้า x1 ชุด</p>
+                        <p>• ชุดสมอบกและเชือกยึดกันลม x1 ชุด</p>
+                        <p>• กระเป๋าจัดเก็บพกพาสะดวก x1</p>
+
+                    </div>
+                </div>
+            </div>
+
+
+            
+            <div class="product-card" data-category="tent" data-price="820">
+                <div class="product-image"><img src="/icon/TENT4.jpg" alt="Tent"></div>
+                <div class="product-info">
+                    <h3>เต็นท์กระโจมมองโกเลียรุ่นใหญ่ (Bell Tent Luxury)</h3>
+                    <p>820บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">3</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>พื้นที่กว้างขวางระดับ Luxury: </strong><p>ด้วยดีไซน์ฐานตั้งตรงรอบด้าน ทำให้มีพื้นที่ใช้สอยภายในกว้างกว่าเต็นท์กระโจมทั่วไป สามารถวางฟูกที่นอนขนาดใหญ่หรือเฟอร์นิเจอร์แคมป์ปิ้งได้ครบชุด</p>
+                        <strong>บรรยากาศโปร่งสบาย: </strong><p>เพดานสูงพิเศษช่วยให้อากาศถ่ายเทได้ดีเยี่ยม ให้ความรู้สึกเหมือนพักอยู่ในห้องนอนเคลื่อนที่ท่ามกลางธรรมชาติ</p>
+                        <strong>โครงสร้างเสาอลูมิเนียมเกรดอากาศยาน: </strong><p>ใช้เสากลางที่แข็งแรงทนทานเป็นพิเศษ พร้อมระบบยึดเชือกรอบทิศทาง ทำให้เต็นท์ทรงตัวได้นิ่งแม้ในสภาพอากาศที่มีลมแรง</p>
+                        <strong>หน้าต่างระบายอากาศรอบฐาน: </strong><p>มีช่องระบายอากาศพร้อมมุ้งกันแมลงติดตั้งอยู่รอบฐานเต็นท์ ช่วยให้รับลมจากด้านล่างและระบายความร้อนออกด้านบนได้อย่างรวดเร็ว</p>
+                        <strong>ความจุ: </strong><p>เหมาะสำหรับครอบครัวหรือกลุ่มเพื่อน 4-6 ท่าน (กว้างจนสามารถเดินไปมาข้างในได้สบาย)</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ตัวเต็นท์ Bell Tent Luxury สีเบจ x1</p>
+                        <p>• เสากลางและเสาค้ำประตูอลูมิเนียม x1 ชุด</p>
+                        <p>• ชุดสมอบกเหล็กหล่อและเชือกสะท้อนแสง x1 ชุด</p>
+                        <p>• กระเป๋าจัดเก็บขนาดใหญ่พร้อมล้อลาก (ถ้ามี) หรือหูหิ้วแข็งแรง x1</p>
+
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="product-card" data-category="tent" data-price="550">
+                <div class="product-image"><img src="/icon/TENT3.jpg" alt="Tent"></div>
+                <div class="product-info">
+                    <h3>เต็นท์กระโจมสีครีม (ทรง Tipi Minimal & Space)</h3>
+                    <p>550บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">2</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ดีไซน์ทรงกระโจมสุดคลาสสิก: </strong><p>รูปทรงพีระมิดที่ให้ความรู้สึกกว้างขวางและถ่ายรูปออกมาสวยงาม เหมาะสำหรับการทำคอนเทนต์แคมป์ปิ้งสไตล์มินิมอล</p>
+                        <strong>พื้นที่เพดานสูงพิเศษ: </strong><p>ต่างจากเต็นท์โดมทั่วไปตรงที่ตัวเต็นท์มีความสูงมาก ทำให้สามารถยืนเปลี่ยนเสื้อผ้าหรือขยับตัวภายในได้อย่างอิสระ ไม่รู้สึกอึดอัด</p>
+                        <strong>ผ้าอ็อกซ์ฟอร์ด 900D เกรดพรีเมียม: </strong><p>เนื้อผ้าหนาพิเศษ ทนทานต่อการฉีกขาด กันฝุ่น กันน้ำ และกันลมแรงได้ดีเยี่ยม เหมาะสำหรับการตั้งแคมป์ระยะยาว</p>
+                        <strong>โครงสร้างเสาอลูมิเนียมเดี่ยว: </strong><p>ใช้เสากลางเพียงต้นเดียวในการรับน้ำหนัก ทำให้กางง่ายและประหยัดพื้นที่ในการจัดเก็บ</p>
+                        <strong>ความจุ: </strong><p>พื้นที่ขนาดใหญ่รองรับได้ถึง 4 ท่าน (ภายในกว้างขวางสามารถวางที่นอนและโต๊ะเล็กๆ ได้สบาย)</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ตัวเต็นท์กระโจมสีครีมมินิมอล x1</p>
+                        <p>• เสากลางอลูมิเนียมความทนทานสูง x1</p>
+                        <p>• ชุดสมอบกและเชือกยึดรอบทิศทาง x1 ชุด</p>
+                        <p>• กระเป๋าจัดเก็บพรีเมียมเข้าชุด x1</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="sleeping" data-price="70">
+                <div class="product-image"><img src="/icon/SLEEP1.png" alt="sleeping"></div>
+                <div class="product-info">
+                    <h3>ถุงนอน SANSU รุ่น Ultra Light</h3>
+                    <p>70บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">8</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>วัสดุขนห่านคุณภาพสูง: </strong><p>ภายในบรรจุด้วยขนห่านที่ให้ความอบอุ่นได้ดีเยี่ยมแต่มีน้ำหนักเบาเป็นพิเศษ เหมาะสำหรับการใช้งานในพื้นที่ที่มีอากาศหนาวเย็นหรือบนดอยสูง</p>
+                        <strong>ดีไซน์สวมใส่สบาย: </strong><p>ทรงสี่เหลี่ยมผืนผ้าที่กว้างขวางพอให้ขยับตัวได้ไม่ออกอัด พร้อมฮู้ดคลุมศีรษะที่ช่วยรักษาอุณหภูมิของร่างกายให้อบอุ่นตลอดคืน</p>
+                        <strong>เนื้อผ้ากันน้ำและกันลม: </strong><p>ภายนอกผลิตจากวัสดุที่ทนทาน สามารถป้องกันความชื้นและลมหนาวได้ดี ช่วยให้คุณหลับสบายแม้ในสภาพอากาศแปรปรวน</p>
+                        <strong>ระบบซิป 2 ทาง: </strong><p>ออกแบบมาให้ใช้งานง่าย สามารถเปิดระบายอากาศที่ปลายเท้าได้หากอากาศไม่หนาวจนเกินไป</p>
+                        <strong>พกพาสะดวกขั้นสุด: </strong><p>: มาพร้อมถุง Compression Bag ที่ช่วยบีบอัดถุงนอนให้มีขนาดเล็กจิ๋ว ประหยัดพื้นที่ในกระเป๋าเป้ได้อย่างมาก</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ถุงนอน SANSU สีน้ำเงิน-เทา x1</p>
+                        <p>• ถุงเก็บแบบบีบอัด (Compression Bag) x1</p>
+
+                    </div>
+                </div>
+            </div>
+        
+
+            <div class="product-card" data-category="sleeping" data-price="150">
+                <div class="product-image"><img src="/icon/SLEEP2.jpg" alt="sleeping"></div>
+                <div class="product-info">
+                    <h3>ถุงนอน Vivid Orange (รุ่นหนานุ่ม)</h3>
+                    <p>150บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">6</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ดีไซน์สีสันสดใส: </strong><p> ตัวถุงนอนสีส้มสลับเทา ช่วยให้มองเห็นได้ง่ายในที่มืดหรือในป่า เพิ่มความปลอดภัยและดูทันสมัย</p>
+                        <strong>เส้นใยสังเคราะห์หนาพิเศษ: </strong><p>บุด้วยใยสังเคราะห์คุณภาพสูงที่กักเก็บความร้อนได้ดีเยี่ยม ออกแบบมาเพื่อรับมือกับอากาศหนาวจัดหรือการตั้งแคมป์บนยอดเขาสูง</p>
+                        <strong>รูปทรงซองจดหมาย (Envelope Shape): </strong><p>ให้พื้นที่ช่วงขาที่กว้างขวาง ไม่อึดอัด สามารถขยับตัวได้อิสระ และสามารถกางออกใช้เป็นผ้าห่มผืนใหญ่สำหรับนอน 2 คนได้</p>
+                        <strong>วัสดุภายนอกทนทาน: </strong><p>ผลิตจากผ้าโพลีเอสเตอร์ที่ทนทานต่อการฉีกขาดและกันความชื้นจากพื้นดินได้ดีเยี่ยม</p>
+                        <strong>พกพาง่าย:  </strong><p>มาพร้อมถุงเก็บที่แข็งแรง สามารถบีบอัดให้เล็กลงเพื่อความสะดวกในการเดินทาง</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ถุงนอน Vivid Orange x1</p>
+                        <p>• ถุงเก็บพกพาสะดวก x1</p>
+
+                    </div>
+                </div>
+            </div>
+
+         <div class="product-card" data-category="sleeping" data-price="100">
+                <div class="product-image"><img src="/icon/SLEEP3.jpg" alt="sleeping"></div>
+                <div class="product-info">
+                    <h3>ถุงนอน SANSU Eco-Light (รุ่นใยขนเป็ดนุ่มพิเศษ)</h3>
+                    <p>100บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">5</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>วัสดุขนเป็ดพรีเมียม (Duck Down): </strong><p>มอบความอบอุ่นได้อย่างรวดเร็วและนุ่มสบายผิว ผลิตด้วยกรรมวิธีที่เป็นมิตรต่อสิ่งแวดล้อม ให้สัมผัสที่แตกต่างจากใยสังเคราะห์ทั่วไป</p>
+                        <strong>น้ำหนักเบาเป็นพิเศษ (Ultra-Lightweight):  </strong><p>ออกแบบมาเพื่อนักเดินทางที่ต้องการประหยัดแรงในการแบกสัมภาระ แต่ยังคงต้องการประสิทธิภาพในการกันหนาวที่ดีเยี่ยม</p>
+                        <strong>ทรงสี่เหลี่ยมผืนผ้า (Rectangular Shape): </strong><p>มอบพื้นที่ภายในที่กว้างขวาง นอนสบายไม่อึดอัดขาทั้งเวลานอนตะแคงหรือนอนหงาย และสามารถกางซิปออกเพื่อใช้เป็นผ้าห่มเสริมได้</p>
+                        <strong>พกพาง่ายขนาดกะทัดรัด: </strong><p>มาพร้อมถุงเก็บแบบบีบอัดที่ทำให้ถุงนอนเหลือขนาดเพียงนิดเดียว สะดวกต่อการจัดเก็บลงในเป้เดินป่า</p>
+                        <strong>ดีไซน์ทันสมัย: </strong><p>สีสันเรียบง่ายแต่ดูดี มีความทนทานต่อการใช้งานกลางแจ้งและเช็ดทำความสะอาดง่าย</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ถุงนอน SANSU Eco-Light x1</p>
+                        <p>• ถุงเก็บพกพาสะดวก x1</p>
+                    </div>
+                </div>
+            </div>
+
+
+            
+            <div class="product-card" data-category="sleeping" data-price="120">
+                <div class="product-image"><img src="/icon/SLEEP4.jpg" alt="sleeping"></div>
+                <div class="product-info">
+                    <h3>ถุงนอนลายพราง Tactical Cotton (รุ่นหนานุ่มพิเศษ)</h3>
+                    <p>120บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">9</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ดีไซน์ลายพรางสุดเท่ (Camo Design): </strong><p>เหมาะสำหรับสายลุยที่ต้องการคุมโทนอุปกรณ์แคมป์ปิ้งสไตล์ทหารหรือแนว Tactical กลมกลืนไปกับธรรมชาติ</p>
+                        <strong>ผลิตจากผ้าฝ้ายคุณภาพสูง: </strong><p>ผิวสัมผัสด้านในทำจาก Cotton ที่ระบายอากาศได้ดีแต่อุ่นมาก ให้ความรู้สึกนุ่มนวลเหมือนนอนอยู่ในผ้าห่มผืนหนาที่บ้าน</p>
+                        <strong>คุณสมบัติกันหนาวแบบขนเป็ด: </strong><p>ถึงแม้จะทำจากผ้าฝ้ายแต่มีการบุเส้นใยที่หนาแน่นเป็นพิเศษ ทำให้มีคุณสมบัติในการรักษาอุณหภูมิร่างกายได้ดีเยี่ยมเหมือนถุงนอนขนเป็ดราคาแพง</p>
+                        <strong>โครงสร้างทนทาน: </strong><p>ผ้าภายนอกแข็งแรงทนทานต่อการขีดข่วน เหมาะสำหรับการใช้งานหนักกลางแจ้งหรือการนอนในพื้นที่ที่พื้นผิวขรุขระ</p>
+                        <strong>ขนาดมาตรฐานสำหรับผู้ใหญ่: </strong><p>ทรงกว้างนอนสบาย ไม่อึดอัดขยับตัวได้ง่ายตลอดคืน</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ถุงนอนลายพราง Tactical Cotton x1</p>
+                        <p>• ถุงเก็บพกพาเข้าชุด x1</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="product-card" data-category="sleeping" data-price="220">
+                <div class="product-image"><img src="/icon/SLEEP5.jpg" alt="sleeping"></div>
+                <div class="product-info">
+                    <h3>แผ่นรองนอนเป่าลมระบบ Self-Inflating</h3>
+                    <p>220บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">5</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ระบบเป่าลมในตัว (Self-Inflating): </strong><p>ใช้งานง่ายเพียงเปิดวาล์ว แผ่นรองนอนจะดึงอากาศเข้าเองอัตโนมัติ ประหยัดแรงและเวลาในการกางแคมป์</p>
+                        <strong>ดีไซน์ Ergonomic พร้อมหมอน: </strong><p>ออกแบบตามหลักสรีระศาสตร์ มีส่วนนูนรองรับลำตัวเพื่อลดจุดกดทับ และมีส่วนหมอนเป่าลมในตัว ช่วยให้หลับลึกและตื่นมาไม่ปวดคอ</p>
+                        <strong>วัสดุพรีเมียมกันน้ำ: </strong><p>: ผลิตจากผ้าที่ทนทานต่อการฉีกขาดและเคลือบสารกันน้ำอย่างดี ป้องกันความชื้นจากพื้นดินและความเย็นซึมเข้าสู่ร่างกาย</p>
+                        <strong>น้ำหนักเบา & พกพาสะดวก: </strong><p>: เมื่อปล่อยลมออกสามารถม้วนเก็บได้ขนาดเล็กจิ๋ว มาพร้อมสายรัดและถุงเก็บ สะดวกต่อการพกพาใส่เป้หรือรถยนต์</p>
+                        <strong>ขนาดที่ยืดหยุ่น: </strong><p>เหมาะสำหรับนอนคนเดียวได้อย่างกว้างขวาง หรือจะนำหลายแผ่นมาต่อกันเพื่อเพิ่มพื้นที่นอนสำหรับครอบครัวได้</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• แผ่นรองนอนเป่าลมพรีเมียม x1</p>
+                        <p>• ถุงเก็บพกพา x1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="power" data-price="160">
+                <div class="product-image"><img src="/icon/LED1.png" alt="power"></div>
+                <div class="product-info">
+                    <h3>ตะเกียงแคมป์ปิ้ง LED วินเทจ (รุ่นชาร์จไฟได้)</h3>
+                    <p>160บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">2</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ดีไซน์ย้อนยุคสุดคลาสสิก: </strong><p>รูปทรงตะเกียงโบราณที่ผสมผสานกับเทคโนโลยีสมัยใหม่ได้อย่างลงตัว เพิ่มบรรยากาศอบอุ่นและถ่ายรูปสวยให้กับแคมป์ของคุณ</p>
+                        <strong>หลอดไฟ LED ประหยัดพลังงาน: </strong><p>ให้แสงสว่างโทนอุ่น (Warm White) ที่ถนอมสายตา และสามารถปรับระดับความสว่างได้ตามความต้องการ</p>
+                        <strong>แบตเตอรี่ในตัวชาร์จไฟง่าย: </strong><p>มาพร้อมพอร์ตชาร์จ USB ไม่ต้องใช้ถ่าน ใช้งานได้ยาวนานต่อเนื่องหลายชั่วโมงต่อการชาร์จหนึ่งครั้ง</p>
+                        <strong>ความทนทานสูง: </strong><p>ผลิตจากวัสดุคุณภาพดี แข็งแรง ทนทานต่อการใช้งานกลางแจ้ง และมีหูหิ้วสำหรับแขวนในเต็นท์หรือกิ่งไม้ได้สะดวก</p>
+                        <strong>น้ำหนักเบาและกะทัดรัด: </strong><p>พกพาง่าย ไม่กินพื้นที่ในกระเป๋าสัมภาระ เหมาะสำหรับทั้งการตั้งแคมป์ ปิกนิก หรือใช้เป็นไฟสำรองในบ้าน</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ตะเกียง LED วินเทจ x1 (เลือกสีเขียวป่า หรือ สีดำคลาสสิก)</p>
+                        <p>• สายชาร์จ USB x1</p>
+                    </div>
+                </div>
+            </div>
+        
+
+            <div class="product-card" data-category="power" data-price="120">
+                <div class="product-image"><img src="/icon/LED2.jpg" alt="power"></div>
+                <div class="product-info">
+                    <h3>ชุดไฟสนาม LED เสาสูง 9500LM (รุ่นยืดหดได้)</h3>
+                    <p>120บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">3</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ความสว่างระดับมืออาชีพ: </strong><p>หลอดไฟ LED กำลังสูง ให้ความสว่างถึง 9500 ลูเมน สว่างครอบคลุมพื้นที่กว้าง เหมาะสำหรับกิจกรรมกลางแจ้ง ค่ายพักแรม หรือพื้นที่ทำอาหารในเวลากลางคืน</p>
+                        <strong>เสาไฟแบบยืดหดได้: </strong><p>ตัวเสาสามารถปรับระดับความสูงได้ตามต้องการ ช่วยให้กระจายแสงจากมุมสูงได้ดี ลดเงาบัง และไม่ทำให้แสงแยงตาผู้ใช้งาน</p>
+                        <strong>ทนทานต่อทุกสภาพอากาศ: </strong><p>มาตรฐานกันน้ำ กันฝุ่น ออกแบบมาเพื่อการใช้งานหนักกลางแจ้งโดยเฉพาะ ทนต่อลมแรงด้วยฐานยึดที่มั่นคง</p>
+                        <strong>ระบบควบคุมอัจฉริยะ: </strong><p>มาพร้อมรีโมทคอนโทรล สามารถปรับความสว่างและเปิด-ปิดได้จากระยะไกล เพิ่มความสะดวกสบายไม่ต้องเดินไปที่เสาไฟ</p>
+                        <strong>รองรับแหล่งพลังงานหลากหลาย: </strong><p>สามารถเชื่อมต่อได้ทั้งที่จุดบุหรี่ในรถยนต์ หรือใช้คีมคัดแบตเตอรี่โดยตรง พร้อมสายไฟความยาวพิเศษ</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ชุดหลอดไฟ LED แรงสูง x1</p>
+                        <p>• เสาไฟแบบยืดหดได้พร้อมฐาน x1</p>
+                        <p>• ชุดสายต่อพ่วง (ที่จุดบุหรี่ & คีมคีบแบต) x1</p>
+                        <p>• กระเป๋าจัดเก็บทรงกระบอกแข็งแรง พกพาสะดวก x1</p>
+
+                    </div>
+                </div>
+            </div>
+
+         <div class="product-card" data-category="power" data-price="200">
+                <div class="product-image"><img src="/icon/LED3.jpg" alt="power"></div>
+                <div class="product-info">
+                    <h3>แบตเตอรี่สำรองพกพาอเนกประสงค์ 17000mAh </h3>
+                    <p>200บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">5</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>แหล่งพลังงานเคลื่อนที่ความจุสูง: </strong><p>ด้วยความจุ 17,000mAh ให้คุณมั่นใจได้ว่าจะมีไฟฟ้าใช้งานตลอดทริป ไม่ว่าจะชาร์จมือถือ แท็บเล็ต หรือต่อพ่วงกับอุปกรณ์ส่องสว่าง</p>
+                        <strong>พอร์ตเชื่อมต่อหลากหลาย: </strong><p>มาพร้อมช่องจ่ายไฟทั้งระบบ USB สำหรับอุปกรณ์ไอที และระบบ DC 12V สำหรับพัดลมแคมป์ปิ้ง หรือชุดไฟสนามแรงสูง</p>
+                        <strong>หน้าจอ LED แสดงสถานะ: </strong><p>มีจอ Digital บอกระดับพลังงานที่เหลืออยู่แบบเรียลไทม์ ช่วยให้คุณวางแผนการใช้ไฟได้อย่างแม่นยำ ไม่ต้องกลัวไฟหมดกลางคัน</p>
+                        <strong>ทนทานและปลอดภัย:  </strong><p>ตัวเครื่องผลิตจากวัสดุแข็งแรงทนทาน ออกแบบมาเพื่อการใช้งานกลางแจ้งโดยเฉพาะ พร้อมระบบป้องกันไฟฟ้าลัดวงจรและการจ่ายไฟเกิน</p>
+                        <strong>ขนาดกะทัดรัดพกพาง่าย:  </strong><p>มาพร้อมหูหิ้วและกระเป๋าจัดเก็บอย่างดี ประหยัดพื้นที่ในรถและสะดวกต่อการเคลื่อนย้ายไปยังจุดกางเต็นท์</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• แบตเตอรี่สำรอง Portable Power Box x1</p>
+                        <p>• ชุดอะแดปเตอร์ชาร์จไฟบ้าน x1</p>
+                        <p>• กระเป๋าผ้ากันกระแทกสำหรับพกพา x1</p>
+                    </div>
+                </div>
+            </div>
+
+
+            
+            <div class="product-card" data-category="power" data-price="70">
+                <div class="product-image"><img src="/icon/LED4.jpg" alt="power"></div>
+                <div class="product-info">
+                    <h3>ไฟแคมป์ปิ้งพกพา 2-in-1 (รุ่นตะขอแขวน)</h3>
+                    <p>70บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">8</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ฟังก์ชันการใช้งาน 2 แบบ: </strong><p>สามารถใช้เป็นตะเกียงให้แสงสว่างรอบทิศทาง (360 องศา) สำหรับแขวนในเต็นท์ หรือสลับไปใช้เป็นไฟฉายส่องสว่างระยะไกลสำหรับการเดินป่าในตอนกลางคืนได้ในตัวเดียว</p>
+                        <strong>ดีไซน์กะทัดรัดพร้อมตะขอในตัว: </strong><p>ออกแบบมาให้มีน้ำหนักเบาและมีตะขอเกี่ยวที่แข็งแรง สามารถแขวนกับราวในเต็นท์ กิ่งไม้ หรือเกี่ยวไว้กับกระเป๋าเป้ได้ง่ายดาย</p>
+                        <strong>ระบบชาร์จไฟผ่าน USB: </strong><p>สะดวกสบายไม่ต้องพึ่งถ่านไฟฉาย สามารถชาร์จซ้ำได้ผ่าน Power Bank หรือพอร์ต USB ทั่วไป ใช้งานได้ยาวนานและประหยัดค่าใช้จ่าย</p>
+                        <strong>มาตรฐานกันน้ำระดับลุยได้: </strong><p>ตัวเครื่องผลิตจากวัสดุคุณภาพดีที่ป้องกันละอองน้ำและฝนได้ (Waterproof) พร้อมลุยไปกับคุณในทุกสภาพอากาศ</p>
+                        <strong>ปรับโหมดแสงได้หลากหลาย: </strong><p>มีโหมดไฟสว่างมาก, ไฟหรี่เพื่อถนอมสายตา และโหมดไฟกระพริบฉุกเฉินสำหรับสถานการณ์จำเป็น</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ไฟแคมป์ปิ้งพกพา Mini Lantern x1 (สีเขียวมะกอก Tactical)</p>
+                        <p>• สายชาร์จ USB x1</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="product-card" data-category="power" data-price="150">
+                <div class="product-image"><img src="/icon/LED5.jpg" alt="power"></div>
+                <div class="product-info">
+                    <h3>พัดลมไอน้ำแคมป์ปิ้ง 3-in-1</h3>
+                    <p>150บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">9</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ระบบความเย็นแบบพ่นละอองน้ำ (Misting System): </strong><p>ช่วยลดอุณหภูมิรอบข้างได้อย่างรวดเร็วด้วยละอองน้ำละเอียด ให้ความรู้สึกเย็นสดชื่นเหมือนอยู่หน้าสระน้ำ มาพร้อมถังบรรจุน้ำขนาดใหญ่ใช้งานได้ยาวนาน</p>
+                        <strong>ความจุแบตเตอรี่มหาศาล 30000mAh: </strong><p>ใช้งานได้ต่อเนื่องยาวนานเป็นพิเศษ ไม่ต้องกังวลเรื่องแบตหมดระหว่างคืน และสามารถใช้เป็น Power Bank ชาร์จมือถือหรืออุปกรณ์อื่นๆ ได้ในยามฉุกเฉิน</p>
+                        <strong>ฟังก์ชันครบวงจรในเครื่องเดียว: </strong><p>เป็นทั้งพัดลมที่ปรับความแรงได้หลายระดับ, ระบบพ่นไอน้ำ และมีไฟ LED ส่องสว่างในตัว พร้อมรีโมทคอนโทรลสำหรับควบคุมจากระยะไกล</p>
+                        <strong>ดีไซน์ถึกทนสไตล์ Outdoor: </strong><p>ตัวเครื่องผลิตจากวัสดุ ABS แข็งแรงทนทาน มีหูหิ้วสำหรับเคลื่อนย้ายได้สะดวก และหัวพัดลมปรับองศาขึ้น-ลงได้ตามต้องการ</p>
+                        <strong>แผงควบคุมอัจฉริยะ: </strong><p>แสดงสถานะการทำงานชัดเจน ใช้งานง่าย และทำงานเงียบไม่รบกวนการพักผ่อนท่ามกลางธรรมชาติ</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• พัดลมไอน้ำแคมป์ปิ้งอเนกประสงค์ x1</p>
+                        <p>• รีโมทคอนโทรลไร้สาย x1</p>
+                        <p>• สายชาร์จ USB เกรดพรีเมียม x1</p>
+                    </div>
+                </div>
+            </div>
+
+
+             <div class="product-card" data-category="kitchen" data-price="85">
+                <div class="product-image"><img src="/icon/gas1.jpg" alt="kitchen"></div>
+                <div class="product-info">
+                    <h3>เตาแก๊สพกพา YumuQ (รุ่น Slim Design )</h3>
+                    <p>85บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">5</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>กำลังไฟแรงสูง 2100W: </strong><p>ให้ความร้อนที่รวดเร็วและสม่ำเสมอ ช่วยให้คุณทำอาหารกลางแจ้งได้หลากหลาย ไม่ว่าจะเป็นการต้ม ผัด แกง หรือทอด ก็ทำได้อย่างมีประสิทธิภาพ</p>
+                        <strong>ดีไซน์เพรียวบางพกพาสะดวก: </strong><p>ตัวเครื่องออกแบบมาให้มีขนาดกะทัดรัด น้ำหนักเบา และมาพร้อมกระเป๋าจัดเก็บ (Hard Case) ช่วยให้พกพาไปแค้มป์ปิ้งได้โดยไม่เปลืองพื้นที่</p>
+                        <strong>ระบบจุดไฟอัตโนมัติ: </strong><p>ใช้งานง่ายด้วยระบบจุดติดแบบ Piezoelectric Ignition เพียงหมุนลูกบิดก็จุดไฟได้ทันที ไม่ต้องใช้ไฟแช็ก</p>
+                        <strong>ความปลอดภัยมาตรฐานสากล: </strong><p>มีระบบตัดแก๊สอัตโนมัติเมื่อแรงดันแก๊สในกระป๋องสูงเกินไป พร้อมตัวล็อกแก๊สกระป๋องที่แน่นหนา มั่นใจได้ในทุกการใช้งาน</p>
+                        <strong>วัสดุทนทานทำความสะอาดง่าย: </strong><p>โครงสร้างผลิตจากวัสดุเคลือบกันสนิมและทนความร้อนสูง หน้าเตาสามารถเช็ดล้างคราบอาหารออกได้ง่ายหลังใช้งาน</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• เตาแก๊สพกพา YumuQ สีดำคลาสสิก x1</p>
+                        <p>• กระเป๋า Hard Case สำหรับจัดเก็บและพกพา x1</p>
+                        <p>• (หมายเหตุ: แก๊สกระป๋องมีจำหน่ายแยก หรือเลือกเป็นแพ็กเกจเสริม)</p>
+
+                    </div>
+                </div>
+            </div>
+        
+
+            <div class="product-card" data-category="kitchen" data-price="120">
+                <div class="product-image"><img src="/icon/gas2.jpg" alt="kitchen"></div>
+                <div class="product-info">
+                    <h3>ชุดหม้อสนาม Non-Stick 8 ชิ้น</h3>
+                    <p>120บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">4</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ครบถ้วนทุกการใช้งาน: </strong><p>ในชุดประกอบด้วยหม้อต้ม, กระทะผัด, ฝาปิด, และอุปกรณ์เสริม เช่น ถ้วยแบ่ง และทัพพีไม้ ครบจบในชุดเดียวสำหรับการทำอาหาร 1-2 ท่าน</p>
+                        <strong>วัสดุอลูมิเนียมเคลือบ Non-Stick: </strong><p>ผลิตจากอลูมิเนียมอโนไดซ์คุณภาพสูง แข็งแรงทนทาน นำความร้อนได้เร็ว และเคลือบสารกันติด ช่วยให้ทำอาหารง่ายและล้างทำความสะอาดได้รวดเร็ว</p>
+                        <strong>ด้ามจับกันความร้อนแบบพับได้: </strong><p>ด้ามจับหุ้มด้วยฉนวนกันความร้อน ปลอดภัยขณะปรุงอาหาร และสามารถพับเก็บแนบกับตัวหม้อเพื่อประหยัดพื้นที่</p>
+                        <strong>ดีไซน์ประหยัดพื้นที่ (Stackable Design): </strong><p>อุปกรณ์ทุกชิ้นสามารถซ้อนเก็บรวมกันเป็นชิ้นเดียวได้อย่างพอดี ทำให้มีขนาดกะทัดรัดพกพาสะดวก</p>
+                        <strong>น้ำหนักเบาและพกพาง่าย: </strong><p>มาพร้อมถุงตาข่ายสำหรับจัดเก็บและระบายอากาศ เหมาะสำหรับทั้งการเดินป่าและตั้งแคมป์คาร์แค้มป์</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• หม้อต้มพร้อมฝาปิด x1</p>
+                        <p>• กระทะ Non-stick x1</p>
+                        <p>• ถ้วยแบ่งพลาสติก BPA Free x2</p>
+                        <p>• ทัพพีไม้ขนาดเล็ก x1</p>
+                        <p>• ฟองน้ำทำความสะอาด x1</p>
+                        <p>• ถุงตาข่ายพกพา x2</p>
+
+                    </div>
+                </div>
+            </div>
+
+         <div class="product-card" data-category="kitchen" data-price="900">
+                <div class="product-image"><img src="/icon/gas3.jpg" alt="kitchen"></div>
+                <div class="product-info">
+                    <h3>ชุดเตาสนาม Mini & หม้อเดินป่าอเนกประสงค์</h3>
+                    <p>900บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">3</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ชุดคอมโบสุดคุ้ม: </strong><p>ประกอบด้วยเตาแก๊สหัวถังขนาดจิ๋วแรงสูง และชุดหม้อสนามแบบพกพา ครบจบในเซตเดียว</p>
+                        <strong>ดีไซน์ประหยัดพื้นที่: </strong><p>เตาและอุปกรณ์เสริมสามารถพับเก็บลงในหม้อได้ทั้งหมด สะดวกต่อการใส่เป้เดินป่าโดยไม่กินพื้นที่</p>
+                        <strong>วัสดุพรีเมียม: </strong><p>หม้อผลิตจากอลูมิเนียมอโนไดซ์คุณภาพสูง แข็งแรงทนทาน แต่น้ำหนักเบาเป็นพิเศษ</p>
+                        <strong>อุปกรณ์เสริมครบครัน: </strong><p>มาพร้อมช้อน-ส้อม-มีดแบบพับได้ และชุดล้างทำความสะอาด</p>
+                    </div>
+                </div>
+            </div>
+
+
+            
+            <div class="product-card" data-category="kitchen" data-price="70">
+                <div class="product-image"><img src="/icon/gas4.jpg" alt="kitchen"></div>
+                <div class="product-info">
+                    <h3>ชุดอุปกรณ์ทำครัวสแตนเลส 10 ชิ้น </h3>
+                    <p>70บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">12</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>วัสดุสแตนเลส Food Grade: </strong><p>อุปกรณ์ทุกชิ้นผลิตจากสแตนเลสคุณภาพสูง แข็งแรงทนทาน ไม่เป็นสนิม และทำความสะอาดง่าย มั่นใจในความปลอดภัยต่อสุขภาพ</p>
+                        <strong>อุปกรณ์ครบครันในเซตเดียว: </strong><p>ประกอบด้วย มีดทำครัว, กรรไกรอเนกประสงค์, เขียงพลาสติกน้ำหนักเบา, ทัพพี, ตะหลิว, ที่คีบอาหาร และอุปกรณ์พื้นฐานอื่นๆ พร้อมสำหรับการทำอาหารทุกประเภท</p>
+                        <strong>กระเป๋าจัดเก็บดีไซน์มินิมอล: </strong><p>มาพร้อมกระเป๋าเก็บอุปกรณ์ที่มีช่องแยกอย่างชัดเจน ป้องกันอุปกรณ์กระแทกกันและช่วยให้หยิบใช้งานได้สะดวก ไม่ต้องรื้อค้นในกระเป๋าใหญ่</p>
+                        <strong>พกพาง่าย ประหยัดพื้นที่: </strong><p>ขนาดกะทัดรัดและมีน้ำหนักเบา เหมาะสำหรับการนำไปแคมป์ปิ้ง ปิกนิก หรือทำบาร์บีคิวที่สวนหลังบ้าน</p>
+                        <strong>ดีไซน์สวยงามเข้าคู่กัน: </strong><p>โทนสีของกระเป๋าและอุปกรณ์ดูสะอาดตา ช่วยยกระดับให้ครัวในแคมป์ของคุณดูดีและมีความเป็นมืออาชีพมากขึ้น</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ชุดอุปกรณ์สแตนเลส (มีด, กรรไกร, เขียง, ทัพพี ฯลฯ) ครบชุด</p>
+                        <p>• กระเป๋าผ้าสำหรับจัดเก็บแบบมีช่องแยก x1</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="product-card" data-category="kitchen" data-price="130">
+                <div class="product-image"><img src="/icon/gas5.jpg" alt="kitchen"></div>
+                <div class="product-info">
+                    <h3>เตาแก๊สสนาม Windproof Modern</h3>
+                    <p>130บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">7</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>หัวเตาระบบอินฟราเรด: </strong><p>ให้ความร้อนที่สม่ำเสมอและประหยัดแก๊สมากกว่าเตาทั่วไป กระจายความร้อนได้ทั่วถึง และไม่มีเปลวไฟหลอกตาขณะโดนลมพัด</p>
+                        <strong>ดีไซน์กันลมในตัว (Windproof Body): </strong><p>ตัวบอดี้ทรงกลมทำหน้าที่เป็นบังลมในตัว ช่วยกักเก็บความร้อนและป้องกันลมพัดแรงได้รอบทิศทาง ทำให้ทำอาหารได้รวดเร็วขึ้นแม้ในสภาพอากาศแปรปรวน</p>
+                        <strong>ขาตั้งโลหะแข็งแรง: </strong><p>:รองรับน้ำหนักหม้อหรือกระทะขนาดใหญ่ได้ดีเยี่ยม พร้อมฐานยางกันลื่น ช่วยให้ตัวเตามั่นคงขณะปรุงอาหาร</p>
+                        <strong>ระบบสายต่อแยก (Spider Stove Style): </strong><p>แยกตัวเตากับกระป๋องแก๊สออกจากกันด้วยสายถักสแตนเลส เพิ่มความปลอดภัยในการใช้งานและช่วยให้วางแก๊สกระป๋องในจุดที่สะดวกได้</p>
+                        <strong>รูปลักษณ์มินิมอล: </strong><p>ดีไซน์สีขาวนวลสะอาดตา ตัดกับส่วนประกอบโลหะ เหมาะสำหรับสายแคมป์คุมโทนที่ต้องการอุปกรณ์ที่มีทั้งความสวยงามและฟังก์ชันการใช้งานระดับสูง</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• เตาแก๊ส Windproof Modern x1</p>
+                        <p>• สายต่อพ่วงสแตนเลส (ในตัว) x1</p>
+                        <p>• กระเป๋าผ้าสำหรับจัดเก็บพกพา x1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </main>
+    </div>
+
+   <footer id="about-us">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>หมวดหมู่สินค้า</h4>
+            <ul>
+                <li><a href="rental.html?category=tent">เต็นท์และอุปกรณ์กำบัง</a></li>
+                <li><a href="rental.html?category=sleeping">อุปกรณ์สำหรับนอน</a></li>
+                <li><a href="rental.html?category=power">อุปกรณ์ไฟฟ้า</a></li>
+                <li><a href="rental.html?category=kitchen">อุปกรณ์ทำครัว</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ส่วนสนับสนุนลูกค้า</h4>
+            <ul>
+                <li><a href="FQA.html">คำถามที่พบบ่อย (FAQ)</a></li>
+                <li><a href="policy.html">นโยบายการเช่า</a></li>
+                <li><a href="Home.html#contact-us">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ช่องทางติดต่อ</h4>
+            <ul>
+                <li><a href="https://facebook.com/camppa" target="_blank">Facebook: CAMP PA</a></li>
+                <li><a href="https://line.me/R/ti/p/@camppa" target="_blank">Line: @camppa</a></li>
+                <li><a href="tel:0812345678">โทร: 08x-xxx-xxxx</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+   <script>
+    // ประกาศตัวแปรหลัก
+    const checkboxes = document.querySelectorAll('.filter-checkbox, .filter-options input[type="checkbox"]');
+    const products = document.querySelectorAll('.product-card');
+    const priceSlider = document.getElementById('price-slider');
+    const priceLimit = document.getElementById('price-limit');
+    const sortSelect = document.getElementById('sort-select');
+    const productGrid = document.getElementById('product-grid');
+
+    // 1. ฟังก์ชันอัปเดตตัวเลขจำนวนสินค้า
+    function updateProductCount() {
+        const visibleProducts = Array.from(products).filter(p => p.style.display !== 'none');
+        const currentCount = document.getElementById('current-count');
+        const totalCount = document.getElementById('total-count');
+        if (currentCount) currentCount.innerText = visibleProducts.length;
+        if (totalCount) totalCount.innerText = products.length;
+    }
+
+    // 2. ฟังก์ชันกรองสินค้า (รวมทุกอย่าง: หมวดหมู่ + ราคา + ค้นหา)
+    function filterProducts() {
+        const maxPrice = priceSlider ? parseInt(priceSlider.value) : 2000;
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchTerm = (urlParams.get('search') || "").toLowerCase().trim();
+        const categoryFromUrl = (urlParams.get('cat') || urlParams.get('category') || "all").toLowerCase().trim();
+
+        // ตรวจสอบหมวดหมู่ที่ถูกเลือก
+        const allCb = document.querySelector('input[value="all"]');
+        const isAllChecked = categoryFromUrl === "all" && (allCb ? allCb.checked : true);
+        const checkedCategories = Array.from(checkboxes)
+            .filter(cb => cb.checked && cb.value !== 'all')
+            .map(cb => cb.value);
+
+        products.forEach(product => {
+            const productName = product.querySelector('h3').innerText.toLowerCase();
+            const category = product.getAttribute('data-category');
+            const price = parseInt(product.getAttribute('data-price') || 0);
+
+            const searchMatch = searchTerm === "" || productName.includes(searchTerm);
+            const categoryMatch = isAllChecked || checkedCategories.includes(category) || categoryFromUrl === category;
+            const priceMatch = price <= maxPrice || maxPrice >= 2000;
+
+            // ต้องผ่านทั้ง 3 เงื่อนไขถึงจะแสดง
+            if (searchMatch && categoryMatch && priceMatch) {
+                product.style.display = 'block'; // หรือ 'flex' ตามที่คุณจัด Layout
+            } else {
+                product.style.display = 'none';
+            }
+        });
+        updateProductCount();
+    }
+
+    // 3. ระบบเรียงลำดับราคา
+    if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+            const sortValue = sortSelect.value;
+            const productArray = Array.from(products);
+            productArray.sort((a, b) => {
+                const priceA = parseInt(a.getAttribute('data-price') || 0);
+                const priceB = parseInt(b.getAttribute('data-price') || 0);
+                if (sortValue === 'low-to-high') return priceA - priceB;
+                if (sortValue === 'high-to-low') return priceB - priceA;
+                return 0;
+            });
+            productArray.forEach(product => productGrid.appendChild(product));
+        });
+    }
+
+    // 4. ตั้งค่า Event Listeners
+    if (priceSlider) {
+        priceSlider.addEventListener('input', () => {
+            if (priceLimit) {
+                priceLimit.innerText = parseInt(priceSlider.value).toLocaleString() + (priceSlider.value >= 2000 ? "+" : "");
+            }
+            filterProducts();
+        });
+    }
+
+    checkboxes.forEach(cb => {
+        cb.addEventListener('change', function() {
+            // Logic จัดการปุ่ม "ทั้งหมด"
+            const allCb = document.querySelector('input[value="all"]');
+            if (this.value === 'all' && this.checked) {
+                // ถ้าติ๊ก "ทั้งหมด" ให้เอาอันอื่นออก
+                checkboxes.forEach(other => { if(other !== allCb) other.checked = false; });
+            } else if (this.value !== 'all' && this.checked) {
+                // ถ้าติ๊กอันอื่น ให้เอา "ทั้งหมด" ออก
+                if (allCb) allCb.checked = false;
+            }
+            
+            // ถ้าไม่ติ๊กอะไรเลย ให้กลับไปติ๊ก "ทั้งหมด"
+            const anyChecked = Array.from(checkboxes).some(c => c.checked);
+            if (!anyChecked && allCb) allCb.checked = true;
+
+            filterProducts();
+        });
+    });
+    document.querySelectorAll('.btn-rent').forEach(button => {
+        button.addEventListener('click', () => {
+            window.location.href = 'Booking.html#bookings';
+        });
+    });
+
+
+    // 5. ระบบเปิด-ปิดรายละเอียด (ใช้ z-index แก้ปัญหาการลอยทับ)
+    function toggleDetails(element) {
+        const content = element.nextElementSibling;
+        const card = element.closest('.product-card');
+        content.classList.toggle("show");
+        if (content.classList.contains("show")) {
+            element.innerHTML = "รายละเอียด ▲";
+            card.style.zIndex = "1000";
+        } else {
+            element.innerHTML = "รายละเอียด ▼";
+            setTimeout(() => { card.style.zIndex = "1"; }, 400);
+        }
+    }
+
+    function checkLoginStatus() {
+    const activeUser = localStorage.getItem("currentUser");
+    const guestMenu = document.getElementById("guest-menu");
+    const userMenu = document.getElementById("user-menu");
+    const displayUser = document.getElementById("display-username");
+
+    if (activeUser) {
+        if (guestMenu) guestMenu.style.display = "none";
+        if (userMenu) userMenu.style.display = "flex";
+        if (displayUser) displayUser.innerText = activeUser;
+    } else {
+        if (guestMenu) guestMenu.style.display = "block";
+        if (userMenu) userMenu.style.display = "none";
+    }
+}
+
+ function handleLogout() {
+    if (confirm("คุณต้องการออกจากระบบใช่หรือไม่?")) {
+        // ลบชื่อผู้ใช้ที่กำลังใช้งานอยู่ออก (เพื่อให้ระบบรู้ว่าไม่มีคนใช้แล้ว)
+        localStorage.removeItem("currentUser"); 
+        localStorage.removeItem("currentUserId");
+        localStorage.removeItem("auth_token");
+        localStorage.removeItem("user_name");
+        localStorage.removeItem("user_pass");
+        
+        alert("ออกจากระบบเรียบร้อย");
+        window.location.reload(); 
+    }
+}
+
+window.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+/*หน้า Rental (ดึงรายการอุปกรณ์จาก Database)*/
+async function fetchEquipments() {
+    const response = await fetch('/api/equipments');
+    const data = await response.json();
+    // นำ data ที่ได้ไปสร้างเป็น Product Card ในหน้าเว็บ
+    if (typeof displayProducts === "function") displayProducts(data); 
+}
+</script>
+
+    <script src="/assets/js/site-actions.js"></script>
+</body>
+</html>
+
+
+

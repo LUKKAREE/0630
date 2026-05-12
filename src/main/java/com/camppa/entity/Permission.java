@@ -1,0 +1,15 @@
+package com.camppa.entity;
+
+public enum Permission {
+    VIEW_ADMIN,
+    VIEW_OPERATIONS,
+    MANAGE_BOOKINGS,
+    MANAGE_INVENTORY,
+    VIEW_CUSTOMERS,
+    MANAGE_USERS,
+    VIEW_REPORTS,
+    MANAGE_REVIEWS,
+    MANAGE_SETTINGS,
+    USE_CHAT,
+    MANAGE_CHAT
+}

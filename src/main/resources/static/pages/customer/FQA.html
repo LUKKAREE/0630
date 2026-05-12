@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - CAMP PA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+
+         :root {
+            --green-primary: #8ba53e;
+            --green-dark: #4a6741;
+            --bg-cream: #f5f1e8;
+            --gold: #d4a742;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background-color: var(--bg-cream); color: #333; line-height: 1.6; }
+
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background: var(--green-primary); 
+            padding: 0 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-logo img { height: 45px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+        .nav-links a { 
+            color: white !important; 
+            text-decoration: none !important; 
+            font-size: 0.9rem; 
+            font-weight: 300; 
+            transition: 0.3s;
+        }
+        .nav-links a:hover { opacity: 0.8; }
+
+        .user-profile { display: flex; align-items: center; gap: 10px; }
+        .nav-icon { height: 20px; cursor: pointer; }
+        .avatar { height: 30px; border-radius: 50%; }
+
+        /* --- ส่วน CSS ที่ปรับปรุงใหม่ --- */
+.faq-container {
+    max-width: 900px; /* ขยายให้กว้างขึ้นเล็กน้อยตามแบบ */
+    margin: 60px auto;
+    padding: 0 20px;
+
+    /* --- เพิ่มบรรทัดนี้เพื่อขยายระยะห่างด้านล่าง --- */
+    /* ยิ่งตัวเลขมาก พื้นที่สีครีมก็จะยาวลงไปข้างล่างมากขึ้นก่อนจะถึง Footer */
+    padding-bottom: 150px; 
+    
+    /* หรือใช้ min-height ร่วมด้วยเพื่อให้หน้ากระดาษยาวคงที่ */
+    min-height: 600px;
+}
+
+.faq-header h1 {
+    color: var(--green-dark);
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: left; /* จัดชิดซ้ายตามสไตล์เรียบง่าย */
+    border-bottom: 2px solid var(--green-primary);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* ปรับแต่งกล่องคำถามให้เป็นเส้นขอบเรียบๆ */
+.faq-item {
+    background: #fff;
+    margin-bottom: -1px; /* ให้เส้นขอบเชื่อมกันแบบในรูป */
+    border: 1px solid #ddd;
+    border-radius: 0; /* เปลี่ยนเป็นเหลี่ยมเพื่อความเรียบง่าย */
+    transition: background 0.2s;
+}
+
+/* ทำให้กล่องแรกและกล่องสุดท้ายมนเล็กน้อย (ถ้าต้องการ) */
+.faq-item:first-child { border-radius: 5px 5px 0 0; }
+.faq-item:last-child { border-radius: 0 0 5px 5px; }
+
+.faq-question {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #444; /* สีตัวอักษรแบบกลางๆ */
+    background: #f9f9f9; /* สีพื้นหลังอ่อนๆ ของแถบคำถาม */
+}
+
+.faq-question:hover {
+    background: #f1f1f1;
+    color: var(--green-primary);
+}
+
+/* สไตล์ลิงก์คำถามแรก (ถ้าอยากให้เด่นเหมือนในรูป) */
+.faq-item:first-child .faq-question span {
+    color: #0056b3; 
+    text-decoration: underline;
+}
+
+/* --- จุดที่เน้น: การหมุนของลูกศร --- */
+.faq-question i {
+    font-size: 0.8rem;
+    color: var(--green-dark);
+    display: inline-block; /* สำคัญ: เพื่อให้หมุนได้ */
+}
+
+/* เมื่อกางออก ให้ลูกศรหมุนชี้ขึ้น */
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-in-out;
+    background: #fff;
+}
+
+.faq-answer p {
+    padding: 20px 25px;
+    color: #555;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* เมื่อคลิกเปิด */
+.faq-item.active .faq-answer {
+    max-height: 1000px;
+    border-top: 1px solid #eee;
+}
+
+/* ===== FOOTER ===== */
+        footer { background: #2d1e12; color: #b5a491; padding: 80px 10% 40px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 25px; font-size: 1.1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; font-size: 0.9rem; transition: 0.3s; cursor: pointer; }
+        .footer-col li:hover { color: white; padding-left: 5px; }
+        .footer-brand { 
+            text-align: center; margin-top: 60px; padding-top: 30px; 
+            border-top: 1px solid rgba(255,255,255,0.05); font-weight: 700; font-size: 1.5rem; color: #4a3621;
+        }
+            /* ล้างสีน้ำเงินและขีดเส้นใต้ของลิงก์ใน Footer */
+    .footer-col ul li a {
+        color: inherit; /* ใช้สีตามสีของตัวแม่ (footer-col) */
+        text-decoration: none; /* เอาขีดเส้นใต้ออก */
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    /* เมื่อเอาเมาส์ไปวาง ให้เปลี่ยนเป็นสีขาวเหมือนเดิม */
+    .footer-col li:hover a {
+        color: white;
+    }
+
+    </style>
+</head>
+<body>
+
+   <nav>
+    <div class="nav-logo">
+        <a href="Home.html"><img src="/icon/โลโก้.png" alt="CAMP PA"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="Home.html">หน้าแรก</a></li>
+        <li><a href="rental.html">อุปกรณ์ให้เช่า</a></li>
+        <li><a href="Home.html#how-to-rent">วิธีการเช่า</a></li>   <!-- เพิ่ม Home.html# -->
+        <li><a href="Home.html#about-us">เกี่ยวกับเรา</a></li> 
+        
+        <li id="guest-menu" style="display:none;">
+            <a href="login.html">เข้าสู่ระบบ</a>
+        </li>
+        
+        <li id="user-menu" style="display:none;">
+            <div class="user-profile" style="display:flex; align-items:center; gap:10px;">
+                <img src="/icon/message.png" class="nav-icon" alt="Chat" onclick="toggleChat()" style="cursor:pointer; width:22px;">
+                <a href="Booking.html#profile" title="ข้อมูลส่วนตัว"><img src="/icon/User.png" class="avatar" alt="User" style="width:30px; height:30px; border-radius:50%; cursor:pointer;"></a> 
+                <span id="display-username" style="color:white; font-weight:bold;">ชื่อผู้เช่า</span>
+                <a href="javascript:void(0)" onclick="handleLogout()" style="color:#ff4d4d; font-size:0.75rem; text-decoration:none; margin-left:5px;">[ออกจากระบบ]</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+    <div class="faq-container">
+        <div class="faq-header">
+            <h1>คำถามที่พบบ่อย</h1>
+            <p>รวมข้อสงสัยเบื้องต้นเกี่ยวกับการเช่าอุปกรณ์กับ CAMP PA</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>ต้องวางเงินมัดจำเท่าไหร่?</span>
+                <i>▼</i>
+            </div>
+            <div class="faq-answer">
+                <p>เราคิดเงินมัดจำอุปกรณ์ 50% ของราคาเช่าทั้งหมด โดยจะคืนให้เต็มจำนวนหลังจากตรวจสอบสภาพอุปกรณ์เรียบร้อยแล้วภายใน 24 ชม. หลังส่งคืนครับ</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>รับ-คืนอุปกรณ์ได้ที่ไหน?</span>
+                <i>▼</i>
+            </div>
+            <div class="faq-answer">
+                <p>สามารถรับของได้ที่หน้าร้านย่านลาดกระบัง หรือเลือกใช้บริการจัดส่งผ่าน Lalamove/Grab (ลูกค้าเป็นผู้ชำระค่าส่งตามจริง) ครับ</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>ต้องทำความสะอาดอุปกรณ์ก่อนคืนไหม?</span>
+                <i>▼</i>
+            </div>
+            <div class="faq-answer">
+                <p>ลูกค้าไม่ต้องซักหรือทำความสะอาดล้ำลึกครับ แค่สะบัดดินหรือเช็ดคราบสกปรกออกเบื้องต้นก็พอ ทาง CAMP PA มีระบบทำความสะอาดและฆ่าเชื้อมาตรฐานทุกครั้งหลังการเช่าอยู่แล้วครับ</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>ถ้าอุปกรณ์เสียหายหรือสูญหายต้องทำอย่างไร?</span>
+                <i>▼</i>
+            </div>
+            <div class="faq-answer">
+                <p>หากเสียหายเล็กน้อยจากการใช้งานปกติเราไม่คิดค่าใช้จ่ายเพิ่มครับ แต่หากเสียหายหนักหรือสูญหาย จะมีการหักจากเงินมัดจำตามประเมินจริง หรือตามราคาประเมินอุปกรณ์ชิ้นนั้นๆ ครับ</p>
+            </div>
+        </div>
+    </div>
+
+    <footer id="about-us">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>หมวดหมู่สินค้า</h4>
+            <ul>
+                <li><a href="rental.html?category=tent">เต็นท์และอุปกรณ์กำบัง</a></li>
+                <li><a href="rental.html?category=sleeping">อุปกรณ์สำหรับนอน</a></li>
+                <li><a href="rental.html?category=power">อุปกรณ์ไฟฟ้า</a></li>
+                <li><a href="rental.html?category=kitchen">อุปกรณ์ทำครัว</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ส่วนสนับสนุนลูกค้า</h4>
+            <ul>
+                <li><a href="FQA.html">คำถามที่พบบ่อย (FAQ)</a></li>
+                <li><a href="policy.html">นโยบายการเช่า</a></li>
+                <li><a href="Home.html#contact-us">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ช่องทางติดต่อ</h4>
+            <ul>
+                <li><a href="https://facebook.com/camppa" target="_blank">Facebook: CAMP PA</a></li>
+                <li><a href="https://line.me/R/ti/p/@camppa" target="_blank">Line: @camppa</a></li>
+                <li><a href="tel:0812345678">โทร: 08x-xxx-xxxx</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+
+       function checkLoginStatus() {
+    const activeUser = localStorage.getItem("currentUser");
+    const guestMenu = document.getElementById("guest-menu");
+    const userMenu = document.getElementById("user-menu");
+    const displayUser = document.getElementById("display-username");
+
+    if (activeUser) {
+        if (guestMenu) guestMenu.style.display = "none";
+        if (userMenu) userMenu.style.display = "flex";
+        if (displayUser) displayUser.innerText = activeUser;
+    } else {
+        if (guestMenu) guestMenu.style.display = "block";
+        if (userMenu) userMenu.style.display = "none";
+    }
+}
+
+ function handleLogout() {
+    if (confirm("คุณต้องการออกจากระบบใช่หรือไม่?")) {
+        // ลบชื่อผู้ใช้ที่กำลังใช้งานอยู่ออก (เพื่อให้ระบบรู้ว่าไม่มีคนใช้แล้ว)
+        localStorage.removeItem("currentUser"); 
+        localStorage.removeItem("currentUserId");
+        localStorage.removeItem("auth_token");
+        localStorage.removeItem("user_name");
+        localStorage.removeItem("user_pass");
+        
+        alert("ออกจากระบบเรียบร้อย");
+        window.location.reload(); 
+    }
+}
+
+window.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+    </script>
+    <script src="/assets/js/site-actions.js"></script>
+</body>
+</html>
+
+

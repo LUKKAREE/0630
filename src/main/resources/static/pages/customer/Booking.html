@@ -1,0 +1,871 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แดชบอร์ด | CAMP PA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body style="background-color: var(--bg-cream);">
+<nav>
+    <div class="nav-logo">
+        <a href="Home.html"><img src="/icon/โลโก้.png" alt="CAMP PA"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="Home.html">หน้าแรก</a></li>
+        <li><a href="rental.html">อุปกรณ์ให้เช่า</a></li>
+        <li><a href="#how-to-rent">วิธีการเช่า</a></li>
+        <li><a href="#about-us">เกี่ยวกับเรา</a></li>
+        
+        <li id="guest-menu" style="display:none;">
+            <a href="login.html">เข้าสู่ระบบ</a>
+        </li>
+        
+        <li id="user-menu" style="display:none;">
+            <div class="user-profile" style="display:flex; align-items:center; gap:10px;">
+                <img src="/icon/message.png" class="nav-icon" alt="Chat" onclick="toggleChat()" style="cursor:pointer; width:22px;">
+                <a href="Booking.html#profile" title="ข้อมูลส่วนตัว"><img src="/icon/User.png" class="avatar" alt="User" style="width:30px; height:30px; border-radius:50%; cursor:pointer;"></a> 
+                <span id="display-username" style="color:white; font-weight:bold;">ชื่อผู้เช่า</span>
+                <a href="javascript:void(0)" onclick="handleLogout()" style="color:#ff4d4d; font-size:0.75rem; text-decoration:none; margin-left:5px;">[ออกจากระบบ]</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+    <div class="dashboard-wrapper">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+
+                <!-- หัวข้อ: การเช่าของฉัน -->
+                <li class="menu-parent" id="sidebar-rent-parent" onclick="dashToggleSub('rent-submenu', this)">
+                    <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <span class="sidebar-icon"><img src="/icon/Vector-4.png"></span>
+                            <span id="sidebar-rent-label" style="color:#555; font-weight:500;">การเช่าของฉัน</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                </li>
+                <ul id="rent-submenu" class="sub-menu">
+                    <li class="sub-item" id="sub-upcoming"  onclick="dashOpenSection('section-upcoming');  dashSetSubActive('sub-upcoming')">จองล่วงหน้า</li>
+                    <li class="sub-item" id="sub-active"    onclick="dashOpenSection('section-active');    dashSetSubActive('sub-active')">กำลังเช่าอยู่</li>
+                    <li class="sub-item" id="sub-history"   onclick="dashOpenSection('section-history');   dashSetSubActive('sub-history')">ประวัติการเช่าทั้งหมด</li>
+                </ul>
+
+                <!-- หัวข้อ: แต้มสะสม -->
+                <li class="menu-parent" id="sidebar-points-parent" onclick="dashToggleSub('points-submenu', this)">
+                    <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <span class="sidebar-icon"><img src="/icon/Vector-2.png"></span>
+                            <span id="sidebar-points-label" style="color:#555; font-weight:500;">แต้มสะสม</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                </li>
+                <ul id="points-submenu" class="sub-menu">
+                    <li class="sub-item" id="sub-points-overview"  onclick="dashOpenSection('section-points-overview');  dashSetSubActive('sub-points-overview')">แต้มของฉัน</li>
+                    <li class="sub-item" id="sub-points-redeem"    onclick="dashOpenSection('section-points-redeem');    dashSetSubActive('sub-points-redeem')">แลกส่วนลด</li>
+                    <li class="sub-item" id="sub-points-privilege" onclick="dashOpenSection('section-points-privilege'); dashSetSubActive('sub-points-privilege')">รางวัลสิทธิพิเศษ</li>
+                </ul>
+
+                <!-- หัวข้อ: ประวัติการชำระเงิน -->
+                <li class="menu-parent" id="sidebar-payment-parent" onclick="dashToggleSub('payment-submenu', this)">
+                    <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <span class="sidebar-icon"><img src="/icon/Vector-3.png"></span>
+                            <span id="sidebar-payment-label" style="color:#555; font-weight:500;">ประวัติการชำระเงิน</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                </li>
+                <ul id="payment-submenu" class="sub-menu">
+                    <li class="sub-item" id="sub-payment" onclick="dashOpenSection('section-payment'); dashSetSubActive('sub-payment')">จำนวนเงิน</li>
+                </ul>
+
+                <!-- หัวข้อ: การแจ้งเตือน -->
+                <li class="menu-parent" id="sidebar-notify-parent" onclick="dashToggleSub('notify-submenu', this)">
+                    <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <span class="sidebar-icon"><img src="/icon/Vector-6.png"></span>
+                            <span id="sidebar-notify-label" style="color:#555; font-weight:500;">การแจ้งเตือน</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                </li>
+                <ul id="notify-submenu" class="sub-menu">
+                    <li class="sub-item" id="sub-notify-return" onclick="dashOpenSection('section-notify-return-upcoming'); dashSetSubActive('sub-notify-return')">คืนอุปกรณ์</li>
+                    <li class="sub-item" id="sub-notify-promo"  onclick="dashOpenSection('section-notify-promo');  dashSetSubActive('sub-notify-promo')">แจ้งโปรโมชัน</li>
+                </ul>
+
+                <!-- ออกจากระบบ -->
+                <div style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+                    
+                    <li id="sidebar-profile-parent" class="menu-parent" style="border-left: 5px solid transparent;" onclick="dashToggleSub('profile-submenu', this)">
+                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <span class="sidebar-icon" ><img src="/icon/Vector-12.png"></span>
+                                <span id="sidebar-profile-label" style="color: #555; font-weight: 500;">ข้อมูลส่วนตัว</span>
+                            </div>
+                            <span class="dropdown-arrow">▼</span>
+                        </div>
+                    </li>
+                    <ul id="profile-submenu" class="sub-menu">
+                        <li class="sub-item" id="sub-profile-info" onclick="dashOpenSection('section-profile'); dashSetSubActive('sub-profile-info')">ข้อมูลของฉัน</li>
+                        </ul>
+                    
+                    <li id="sidebar-settings-item" class="menu-parent" style="border-left: 5px solid transparent;" onclick="dashOpenSection('section-settings')">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span class="sidebar-icon"><img src="/icon/Vector-13.png"></span>
+                            <span id="sidebar-settings-label" style="color: #555; font-weight: 500;">การตั้งค่า</span>
+                        </div>
+                    </li>
+
+                </div>
+            </ul>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="dashboard-content">
+
+            <!-- ================================================
+                 SECTION: การเช่าของฉัน — จองล่วงหน้า
+                 ================================================ -->
+            <div id="section-upcoming" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">การเช่าของฉัน</h2>
+                <div class="checkout-grid">
+                    <div class="checkout-left">
+                        <div class="checkout-card">
+                            <div class="checkout-img-container">
+                                <img src="/icon/TENT.jpg" alt="Tent" class="checkout-main-img">
+                            </div>
+                            <h3 class="checkout-item-title">เต็นท์โดม 4 คน - แบรนด์ CampPro</h3>
+                            <div class="checkout-specs">
+                                <div>
+                                    <p>ความจุ 4 คน</p>
+                                    <p>ขนาด (กาง)<br>240×210×140 ซม.</p>
+                                    <p>ขนาด (พับ)<br>55×15×15 ซม.</p>
+                                </div>
+                                <div style="text-align:right;">
+                                    <p>น้ำหนัก<br>4.2 กก.</p>
+                                    <h3 class="checkout-price">750บ./วัน</h3>
+                                </div>
+                            </div>
+                            <hr class="checkout-divider">
+                            <h4 class="form-section-title">วันรับอุปกรณ์</h4>
+                            <div class="date-input-group">
+                                <div class="date-box"><span>📅 รับวันที่</span><input type="date" id="pick-date" class="calendar-input"></div>
+                                <div class="date-box"><span>📅 คืนวันที่</span><input type="date" id="return-date" class="calendar-input"></div>
+                            </div>
+                            <h4 class="form-section-title" style="margin-top:25px;">จำนวนอัตราการเช่า</h4>
+                            <div class="qty-group">
+                                <div class="qty-selector">
+                                    <button type="button" onclick="changeQty(-1)">-</button>
+                                    <input type="text" id="qty-input" value="1" readonly>
+                                    <button type="button" onclick="changeQty(1)">+</button>
+                                </div>
+                                <span class="stock-left">เหลือจำนวน 7 ชิ้น</span>
+                            </div>
+                        </div>
+                        <div class="checkout-card">
+                            <h4 class="form-section-title">ข้อมูลผู้เช่า</h4>
+                            <div class="input-with-icon"><span>👤</span><input type="text" id="renter-name" placeholder="กรอกชื่อ-นามสกุล"></div>
+                            <div class="input-with-icon"><span>📞</span><input type="text" id="renter-phone" placeholder="เบอร์โทรศัพท์"></div>
+                            <div class="input-with-icon"><span>✉️</span><input type="email" id="renter-email" placeholder="อีเมล"></div>
+                            <hr class="checkout-divider">
+                            <h4 class="form-section-title">วิธีรับสินค้า</h4>
+                            <div class="radio-group">
+                                <label><input type="radio" name="receive" value="pickup" checked> มารับที่ร้าน</label>
+                                <label style="display:flex; align-items:center; gap:10px;">
+                                    <input type="radio" name="receive" value="delivery"> จัดส่งตามที่อยู่
+                                    <input type="text" placeholder="กรอกที่อยู่..." class="inline-address" disabled>
+                                </label>
+                            </div>
+                            <hr class="checkout-divider">
+                            <h4 class="form-section-title">วิธีการชำระเงิน</h4>
+                            <div class="radio-group row">
+                                <label><input type="radio" name="payment" value="BANK_TRANSFER"> โอนเงิน</label>
+                                <label><input type="radio" name="payment" value="QR_CODE" checked> ชำระผ่าน QR Code</label>
+                            </div>
+                            <div class="checkout-card" id="payment-qr-panel" style="margin-top:15px;background:#fffdf8;">
+                                <h4 class="form-section-title">QR Code Payment</h4>
+                                <img src="/icon/QRcode.jpg" alt="QR Code สำหรับชำระเงิน" style="width:180px;max-width:100%;display:block;margin:0 auto;border-radius:8px;">
+                                <p style="color:#555;line-height:1.8;margin:16px 0 0;">
+                                    ชื่อบัญชี <strong>นางสาวพัชรินทร์ ธาระบุญ</strong><br>
+                                    เลขที่บัญชี <strong>0683780596</strong>
+                                </p>
+                                <input type="text" id="payment-reference" placeholder="เลขอ้างอิง / เวลาโอน / หมายเหตุหลักฐาน" style="margin-top:12px;width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-family:'Kanit',sans-serif;">
+                            </div>
+                            <div class="checkout-card" id="payment-bank-panel" style="margin-top:15px;background:#fffdf8;display:none;">
+                                <h4 class="form-section-title">โอนเงินผ่านธนาคาร</h4>
+                                <label style="display:block;color:#555;margin-bottom:12px;">เลือกธนาคาร
+                                    <select id="bank-type" style="display:block;margin-top:8px;width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-family:'Kanit',sans-serif;">
+                                        <option value="KBANK">Kasikorn Bank / KBANK</option>
+                                        <option value="SCB">SCB</option>
+                                    </select>
+                                </label>
+                                <img id="bank-logo" src="/icon/kbank.jpg" alt="ธนาคาร" style="width:96px;max-width:100%;display:block;margin:0 0 12px;border-radius:8px;">
+                                <p style="color:#555;line-height:1.8;margin:0;">
+                                    <span id="bank-name">ธนาคารกสิกรไทย</span><br>
+                                    เลขที่บัญชี <strong id="bank-account">0683780596</strong><br>
+                                    ชื่อบัญชี <strong id="bank-owner">นางสาวพัชรินทร์ ธาระบุญ</strong>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="terms-checkbox">
+                            <label><input type="checkbox"> ข้าพเจ้ายอมรับเงื่อนไขการเช่า นโยบายการคืนอุปกรณ์ และค่าปรับกรณีคืนล่าช้า</label>
+                        </div>
+                    </div>
+                    <div class="checkout-right">
+                        <div class="summary-card">
+                            <h4 class="summary-title">สรุปค่าเช่า</h4>
+                            <div class="summary-row"><p>ราคาต่อวัน</p><p><span id="sum-price">750</span> บ.</p></div>
+                            <div class="summary-row"><p>จำนวน</p><p id="sum-days">1 วัน × 1 ชิ้น</p></div>
+                            <div class="summary-row"><p>ค่ามัดจำ</p><p id="sum-deposit">450</p></div>
+                            <hr class="summary-divider">
+                            <div class="summary-row total"><p>ทั้งหมด</p><p id="sum-total">1,200 บาท</p></div>
+                        </div>
+                        <div class="summary-card">
+                            <h4 class="summary-title">ส่วนลดสมาชิก</h4>
+                            <div class="summary-row"><p>ทั้งหมด</p><p id="sum-sub">1,200</p></div>
+                            <div class="summary-row"><p>ส่วนลด</p><p id="sum-discount">50</p></div>
+                            <div class="summary-row total"><p>ยอดรวม</p><p id="sum-net">1,150</p></div>
+                        </div>
+                        <div class="summary-card">
+                            <h4 class="summary-title">วิธีส่งคืนสินค้า</h4>
+                            <div class="radio-group" style="flex-direction:column;">
+                                <label><input type="radio" name="return" checked> ส่งคืนที่ร้าน</label>
+                                <label><input type="radio" name="return"> จัดส่งคืน</label>
+                            </div>
+                        </div>
+                        <div class="points-badge" id="sum-points">แต้มสะสม 0 แต้ม</div>
+                        <button class="btn-confirm-booking">ยืนยันการจอง</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+                 SECTION: การเช่าของฉัน — กำลังเช่าอยู่
+                 ================================================ -->
+            <div id="section-active" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">การเช่าของฉัน</h2>
+                <div class="status-summary-grid">
+                    <div class="status-box"><p class="status-title" style="color:var(--green-primary);">กำลังเช่าอยู่</p><h3 class="status-number" style="color:var(--green-primary);">8</h3><p class="status-desc" style="color:var(--green-primary);">รายการ</p></div>
+                    <div class="status-box"><p class="status-title" style="color:#ff4d4d;">เกินกำหนด</p><h3 class="status-number" style="color:#ff4d4d;">3</h3><p class="status-desc" style="color:#ff4d4d;">รายการ</p></div>
+                    <div class="status-box"><p class="status-title" style="color:var(--gold);">ใกล้ครบกำหนด</p><h3 class="status-number" style="color:var(--gold);">2</h3><p class="status-desc" style="color:var(--gold);">ภายใน 1 วัน</p></div>
+                </div>
+                <div class="booking-search-container">
+                    <div class="booking-search-input-wrapper">
+                        <img src="/icon/find.png" class="search-icon" alt="Search" style="width:20px;">
+                        <input type="text" placeholder="ค้นหาชื่ออุปกรณ์...">
+                    </div>
+                    <button class="btn-booking-search">ค้นหา</button>
+                </div>
+                <div class="booking-item">
+                    <img src="/icon/LED5.jpg" alt="LED" class="booking-img">
+                    <div class="booking-details">
+                        <h4>พัดลมไอน้ำแคมป์ปิ้ง 3-in-1</h4>
+                        <p>รหัส: P012 | รับ: 24 เม.ย. - คืน: 27 เม.ย.</p>
+                    </div>
+                    <div class="booking-status">
+                        <span class="badge badge-green">กำลังเช่า</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+                 SECTION: การเช่าของฉัน — ประวัติการเช่า
+                 ================================================ -->
+            <div id="section-history" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">การเช่าของฉัน</h2>
+
+                <div class="history-list">
+                    <div class="history-card">
+                        <div class="history-top">
+                            <div class="h-col"><span class="h-label">รหัสอุปกรณ์</span><span class="h-value">T002</span></div>
+                            <div class="h-col item-desc">
+                                <span class="h-label">อุปกรณ์</span>
+                                <div class="h-item-info">
+                                    <img src="/icon/TENT.jpg" alt="Tent">
+                                    <span class="h-value">เต็นท์โดม 4 คน -<br>แบรนด์ CampPro</span>
+                                </div>
+                            </div>
+                            <div class="h-col"><span class="h-label">วันรับ</span><span class="h-value">24 เม.ย.</span></div>
+                            <div class="h-col"><span class="h-label">วันคืน</span><span class="h-value">27 เม.ย.</span></div>
+                            <div class="h-col"><span class="h-label">สถานะ</span><span class="badge badge-blue">คืนอุปกรณ์แล้ว</span></div>
+                        </div>
+                        <hr class="history-divider">
+                        <div class="history-bottom">
+                            <div class="h-actions">
+                                <button class="btn-review-filled">เขียนรีวิว</button>
+                                <button class="btn-rent-again">เช่าซ้ำ</button>
+                            </div>
+                            <div class="h-rating">
+                                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">☆</span><span class="star">☆</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+                 SECTION: แต้มสะสม — แต้มของฉัน
+                 ================================================ -->
+            <div id="section-points-overview" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">แต้มสะสม</h2>
+                <div class="booking-tabs">
+                    <button class="tab-btn active" onclick="dashOpenSection('section-points-overview'); dashSetSubActive('sub-points-overview')">แต้มของฉัน</button>
+                    <button class="tab-btn" onclick="dashOpenSection('section-points-history'); dashSetSubActive('sub-points-overview')">ประวัติการได้แต้ม</button>
+                </div>
+                <div class="points-main-card">
+                    <h3 class="points-display" id="points-display-main">450 <span>คะแนน</span></h3>
+                    <div style="display:flex; gap:15px; justify-content:center; margin-top:20px;">
+                        <button class="btn-review-filled" onclick="dashOpenSection('section-points-redeem'); dashSetSubActive('sub-points-redeem')">แลกส่วนลด</button>
+                        <button class="btn-rent-again"    onclick="dashOpenSection('section-points-privilege'); dashSetSubActive('sub-points-privilege')">รางวัลสิทธิพิเศษ</button>
+                    </div>
+                </div>
+                <h4 class="form-section-title" style="margin-top:30px;">โปรโมชั่น 🔔</h4>
+                <div class="promo-item-card">
+                    <div class="promo-info">🎁 เช่าครบ 2000 บาท ได้รับ 50 แต้ม</div>
+                    <button class="btn-get-point" disabled>รับแต้ม</button>
+                </div>
+                <div class="promo-item-card">
+                    <div class="promo-info">🎁 เช่าครบ 5000 บาท ได้รับ 100 แต้ม</div>
+                    <button class="btn-get-point" disabled>รับแต้ม</button>
+                </div>
+            </div>
+
+            <!-- ================================================
+                 SECTION: แต้มสะสม — ประวัติการได้แต้ม
+                 ================================================ -->
+            <div id="section-points-history" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">แต้มสะสม</h2>
+                <div class="booking-tabs">
+                    <button class="tab-btn" onclick="dashOpenSection('section-points-overview'); dashSetSubActive('sub-points-overview')">แต้มของฉัน</button>
+                    <button class="tab-btn active" onclick="dashOpenSection('section-points-history'); dashSetSubActive('sub-points-overview')">ประวัติการได้แต้ม</button>
+                </div>
+                <table class="history-table">
+                    <thead>
+                        <tr><th>วันที่</th><th>รายการ</th><th>จำนวนเงิน</th><th>แต้ม</th></tr>
+                    </thead>
+                    <tbody id="points-history-tbody">
+                        <tr><td>25 เม.ย.</td><td>เช่าเต็นท์</td><td>750 บาท</td><td class="point-plus">+10</td></tr>
+                        <tr><td>25 เม.ย.</td><td>เช่าเต็นท์</td><td>750 บาท</td><td class="point-plus">+10</td></tr>
+                        <tr><td>25 เม.ย.</td><td>เช่าเต็นท์</td><td>750 บาท</td><td class="point-plus">+10</td></tr>
+                        <tr><td>25 เม.ย.</td><td>เช่าเต็นท์</td><td>750 บาท</td><td class="point-plus">+10</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ================================================
+                 SECTION: แต้มสะสม — แลกส่วนลด
+                 ================================================ -->
+            <div id="section-points-redeem" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">แลกส่วนลด</h2>
+                <h3 class="form-section-title" style="margin-bottom:20px;">แลกส่วนลดสำหรับค่าเช่า</h3>
+                <p style="color:#888; font-size:0.9rem; margin-bottom:20px;">แต้มของคุณ: <strong id="points-display-redeem" style="color:var(--green-primary); font-size:1.1rem;">450 แต้ม</strong></p>
+                <div class="redeem-list">
+                    <div class="redeem-card">
+                        <div class="redeem-info">🎟️ ใช้ 200 แต้ม แลกรับส่วนลด 20 บาท</div>
+                        <button class="btn-review-filled" id="btn-redeem-discount-20">แลกเลย</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+                 SECTION: แต้มสะสม — รางวัลสิทธิพิเศษ
+                 ================================================ -->
+            <div id="section-points-privilege" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">รางวัลสิทธิพิเศษ</h2>
+                <h3 class="form-section-title" style="margin-bottom:5px;">สิทธิพิเศษเฉพาะสมาชิก CAMP PA 🌟</h3>
+                <p style="color:#888; font-size:0.95rem; margin-bottom:15px;">เปลี่ยนแต้มสะสมของคุณ เป็นบริการสุดพิเศษที่หาซื้อไม่ได้ด้วยเงิน</p>
+                <p style="color:#888; font-size:0.9rem; margin-bottom:20px;">แต้มของคุณ: <strong id="points-display-priv" style="color:var(--green-primary); font-size:1.1rem;">450 แต้ม</strong></p>
+                <div class="redeem-list">
+                    <div class="redeem-card">
+                        <div class="redeem-info" style="display:flex; align-items:center; gap:20px;">
+                            <span style="font-size:2.2rem;">🤝</span>
+                            <div>
+                                <strong style="color:var(--green-dark); font-size:1.15rem;">สิทธิ์เช่าอุปกรณ์โดยไม่ต้องวางเงินมัดจำ</strong><br>
+                                <span style="font-size:0.9rem; color:#777;">ใช้ 300 แต้ม</span>
+                            </div>
+                        </div>
+                        <button class="btn-review-filled" id="btn-priv-nodeposit">แลกเลย</button>
+                    </div>
+                    <div class="redeem-card">
+                        <div class="redeem-info" style="display:flex; align-items:center; gap:20px;">
+                            <span style="font-size:2.2rem;">⏰</span>
+                            <div>
+                                <strong style="color:var(--green-dark); font-size:1.15rem;">ยืดเวลาส่งคืนอุปกรณ์ได้ถึง 20:00 น.</strong><br>
+                                <span style="font-size:0.9rem; color:#777;">ใช้ 150 แต้ม</span>
+                            </div>
+                        </div>
+                        <button class="btn-review-filled" id="btn-priv-lateret">แลกเลย</button>
+                    </div>
+                    <div class="redeem-card">
+                        <div class="redeem-info" style="display:flex; align-items:center; gap:20px;">
+                            <span style="font-size:2.2rem;">☕</span>
+                            <div>
+                                <strong style="color:var(--green-dark); font-size:1.15rem;">ฟรี! เซ็ตอุปกรณ์ดริปกาแฟพรีเมียม</strong><br>
+                                <span style="font-size:0.9rem; color:#777;">ใช้ 250 แต้ม</span>
+                            </div>
+                        </div>
+                        <button class="btn-review-filled" id="btn-priv-coffee">แลกเลย</button>
+                    </div>
+                    <div class="redeem-card">
+                        <div class="redeem-info" style="display:flex; align-items:center; gap:20px;">
+                            <span style="font-size:2.2rem;">🛡️</span>
+                            <div>
+                                <strong style="color:var(--green-dark); font-size:1.15rem;">ประกันความเสียหายเบื้องต้นฟรี</strong><br>
+                                <span style="font-size:0.9rem; color:#777;">ใช้ 200 แต้ม</span>
+                            </div>
+                        </div>
+                        <button class="btn-review-filled" id="btn-priv-insurance">แลกเลย</button>
+                    </div>
+                    <div class="redeem-card">
+                        <div class="redeem-info" style="display:flex; align-items:center; gap:20px;">
+                            <span style="font-size:2.2rem;">⛺</span>
+                            <div>
+                                <strong style="color:var(--green-dark); font-size:1.15rem;">แลกสิทธิ์เช่าเต็นท์ฟรี 1 คืน</strong><br>
+                                <span style="font-size:0.9rem; color:#777;">ใช้ 800 แต้ม</span>
+                            </div>
+                        </div>
+                        <button class="btn-review-filled" id="btn-priv-tent">แลกเลย</button>
+                    </div>
+                    <div class="redeem-card" style="background:#fffdf5; border:1px solid var(--gold);">
+                        <div class="redeem-info" style="display:flex; align-items:center; gap:20px;">
+                            <span style="font-size:2.2rem;">🎂</span>
+                            <div>
+                                <strong style="color:var(--gold); font-size:1.15rem;">Birthday Privilege: แต้มสะสมคูณ 2</strong><br>
+                                <span style="font-size:0.9rem; color:#777;">สิทธิ์เฉพาะเดือนเกิด (รับแต้ม X2 ทุกยอดการเช่าตลอดทั้งเดือน)</span>
+                            </div>
+                        </div>
+                        <button class="btn-review-filled" id="btn-priv-birthday" style="background:var(--gold);">เปิดใช้สิทธิ์</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================
+                 SECTION: ประวัติการชำระเงิน
+                 ================================================ -->
+            <div id="section-payment" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">ประวัติการชำระเงิน</h2>
+                <p style="color:#888; margin-bottom:25px;">สรุปยอดที่คุณชำระไปทั้งหมด พร้อมรายละเอียดใบเสร็จ</p>
+                <div class="status-summary-grid">
+                    <div class="status-box"><p class="status-title">ยอดรวมทั้งหมด (฿)</p><h3 class="status-number" style="color:var(--green-primary);">9,600</h3><p class="status-desc">7 ครั้ง</p></div>
+                    <div class="status-box"><p class="status-title">เดือนนี้ (฿)</p><h3 class="status-number" style="color:var(--green-primary);">3,600</h3><p class="status-desc">2 รายการ</p></div>
+                    <div class="status-box"><p class="status-title">ส่วนลดที่ได้รับ (฿)</p><h3 class="status-number" style="color:var(--gold);">50</h3><p class="status-desc">จากแต้มสะสม</p></div>
+                </div>
+                <div class="checkout-card" style="padding:0; overflow:hidden; margin-top:30px;">
+                    <h4 class="form-section-title" style="padding:25px 25px 0;">สรุปยอดรายรายการ</h4>
+                    <table class="history-table" style="margin-top:10px; box-shadow:none;">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left; padding-left:25px;">วันที่ทำรายการ</th>
+                                <th style="text-align:left;">รหัส / รายการ</th>
+                                <th>ยอดสุทธิ (฿)</th>
+                                <th>สถานะ</th>
+                                <th>ใบเสร็จ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align:left; padding-left:25px;">20 มี.ค. 69<br><small style="color:#aaa;">09:50 น.</small></td>
+                                <td style="text-align:left;"><strong style="color:var(--green-dark);">#BK-0421</strong><br>เต็นท์มาตรฐาน 2 คืน</td>
+                                <td style="color:#444; font-weight:500;">1,150</td>
+                                <td><span class="badge badge-green">✓ ชำระแล้ว</span></td>
+                                <td><button class="btn-view-receipt" onclick="showReceiptModal('#BK-0421','เต็นท์มาตรฐาน (2 คน)','1,200','50','1,150','20 มี.ค. 69','QR Code')">ดูใบเสร็จ</button></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:left; padding-left:25px;">14 มี.ค. 69<br><small style="color:#aaa;">11:20 น.</small></td>
+                                <td style="text-align:left;"><strong style="color:var(--green-dark);">#BK-0418</strong><br>เต็นท์ครอบครัว 2 คืน</td>
+                                <td style="color:#444; font-weight:500;">2,400</td>
+                                <td><span class="badge badge-green">✓ ชำระแล้ว</span></td>
+                                <td><button class="btn-view-receipt" onclick="showReceiptModal('#BK-0418','เต็นท์ครอบครัว (4-6 คน)','2,400','0','2,400','14 มี.ค. 69','โอนเงิน')">ดูใบเสร็จ</button></td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:left; padding-left:25px;">2 มี.ค. 69<br><small style="color:#aaa;">14:15 น.</small></td>
+                                <td style="text-align:left;"><strong style="color:var(--green-dark);">#BK-0412</strong><br>เต็นท์มาตรฐาน 1 คืน</td>
+                                <td style="color:#444; font-weight:500;">600</td>
+                                <td><span class="badge badge-blue">คืนเงินแล้ว</span></td>
+                                <td><button class="btn-view-receipt" onclick="showReceiptModal('#BK-0412','เต็นท์มาตรฐาน (2 คน)','600','0','600','2 มี.ค. 69','QR Code')">ดูใบเสร็จ</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+           <div id="section-notify-return-upcoming" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">แจ้งเตือนการคืนอุปกรณ์</h2>
+                
+                <div class="booking-tabs">
+                    <button class="tab-btn active" onclick="dashOpenSection('section-notify-return-upcoming'); dashSetSubActive('sub-notify-return')">ใกล้ถึงวันคืน</button>
+                    <button class="tab-btn" onclick="dashOpenSection('section-notify-return-late'); dashSetSubActive('sub-notify-return')">คืนล่าช้า</button>
+                </div>
+
+                <div class="checkout-card" style="background:#fff9eb; border-left: 5px solid var(--gold); padding: 20px;">
+                    <p style="color:var(--green-dark); font-weight:500;">🔔 อุปกรณ์ของคุณจะครบกำหนดคืนในอีก 8 วัน (27 มีนาคม 2569)</p>
+                </div>
+
+                <div class="checkout-grid" style="grid-template-columns: 1.5fr 1fr;">
+                    <div class="checkout-left">
+                        <h4 class="form-section-title">การแจ้งเตือนที่กำลังจะมาถึง</h4>
+                        <div class="booking-item" style="border-left: 5px solid var(--gold);">
+                            <div class="booking-details">
+                                <strong style="color:var(--green-dark);">กำหนดคืนอุปกรณ์ #BK-0421 ในอีก 8 วัน</strong>
+                                <p>27 มีนาคม 2569 • เต็นท์มาตรฐาน, ถุงนอนx2, โคมไฟ</p>
+                            </div>
+                        </div>
+
+                        <h4 class="form-section-title" style="margin-top:30px;">ประวัติและสถานะการคืนอุปกรณ์</h4>
+                        <div class="booking-item">
+                            <div class="booking-details">
+                                <span style="color:#2e7d32; font-weight:bold;">✅ คืนอุปกรณ์สำเร็จ #BK-0418</span>
+                                <p>17 มีนาคม 2569 • คืนอุปกรณ์ครบถ้วน ไม่มีค่าปรับ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-right">
+                        <div class="summary-card">
+                            <h4 class="summary-title">⚙️ ตั้งค่าการแจ้งเตือน</h4>
+                            <label style="display:flex; gap:10px; margin-bottom:10px;"><input type="checkbox" id="cb-return-3day" checked> แจ้งเตือนล่วงหน้า 3 วัน</label>
+                            <label style="display:flex; gap:10px; margin-bottom:10px;"><input type="checkbox" id="cb-return-1day"> แจ้งเตือนล่วงหน้า 1 วัน</label>
+                            <label style="display:flex; gap:10px;"><input type="checkbox" id="cb-return-sms"> แจ้งเตือนผ่าน SMS</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-notify-return-late" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">แจ้งเตือนการคืนอุปกรณ์</h2>
+                
+                <div class="booking-tabs">
+                    <button class="tab-btn" onclick="dashOpenSection('section-notify-return-upcoming'); dashSetSubActive('sub-notify-return')">ใกล้ถึงวันคืน</button>
+                    <button class="tab-btn active" onclick="dashOpenSection('section-notify-return-late'); dashSetSubActive('sub-notify-return')">คืนล่าช้า</button>
+                </div>
+
+                <div class="checkout-card" style="background:#f0faf0; border-left:5px solid var(--green-primary); padding:20px; margin-bottom:30px;">
+                    <p style="color:#2e7d32; font-weight:500;">✅ ไม่มีรายการค้างเกินกำหนดในขณะนี้</p>
+                </div>
+
+                <div class="checkout-grid" style="grid-template-columns: 1.5fr 1fr;">
+                    <div class="checkout-left">
+                        <h4 class="form-section-title">ประวัติ</h4>
+                        <div class="booking-item">
+                            <div class="booking-details">
+                                <span style="color:#2e7d32; font-weight:bold;">✅ คืนตรงเวลา #BK-0418</span>
+                                <p>17 มี.ค. 69 · คืนก่อนกำหนด 2 ชั่วโมง ไม่มีค่าปรับ</p>
+                            </div>
+                        </div>
+                        <div class="booking-item">
+                            <div class="booking-details">
+                                <span style="color:#2e7d32; font-weight:bold;">✅ คืนตรงเวลา #BK-0405</span>
+                                <p>12 ก.พ. 69 · คืนตรงเวลา ไม่มีค่าปรับ</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-right">
+                        <div class="summary-card" style="background:#fff5f5;">
+                            <h4 class="summary-title" style="color:#ff4d4d;">📌 ค่าปรับการคืนล่าช้า</h4>
+                            <ul style="font-size:0.85rem; color:#666; padding-left:15px; line-height:2.2;">
+                                <li>🔴 คืนล่าช้า 1–6 ชั่วโมง: ฿50</li>
+                                <li>🔴 คืนล่าช้าเกิน 6 ชั่วโมง – 1 วัน: ฿100</li>
+                                <li>🔴 ทุกวันถัดไป: ฿100 / วัน</li>
+                            </ul>
+                            <p style="font-size:0.8rem; color:#999; margin-top:10px;">กรุณาคืนอุปกรณ์ก่อน 12:00 น. ของวันเช็คเอาท์</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-notify-promo" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">แจ้งโปรโมชัน</h2>
+                
+                <div class="checkout-card" style="background: linear-gradient(90deg, #fdfcf9, #fff); border-radius:15px; padding:20px; margin-bottom:30px;">
+                    <p>✨ คุณเป็นสมาชิก <strong>Silver</strong> มีสิทธิ์ได้รับโปรโมชันพิเศษก่อนใคร!</p>
+                </div>
+
+                <div class="checkout-grid" style="grid-template-columns: 2fr 1fr;">
+                    <div class="promo-list">
+                        <div class="history-card" style="padding:0; overflow:hidden;">
+                            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1000" style="width:100%; height:150px; object-fit:cover;">
+                            <div style="padding:20px;">
+                                <h3 style="color:var(--green-dark);">Summer Sale 2569</h3>
+                                <p style="font-size:0.9rem; color:#888;">ลด 15% สำหรับอุปกรณ์แคมป์ปิ้งทุกประเภท • 19-31 มี.ค. 69</p>
+                                <div style="margin-top:15px; display:flex; gap:10px;">
+                                    <span class="badge badge-green">ใช้งานได้</span>
+                                    <button class="btn-review-filled" style="padding:5px 20px;">จองเลย</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-card" style="padding:0; overflow:hidden; opacity:0.8;">
+                            <div style="padding:20px; background:#f9f9f9;">
+                                <h3 style="color:#aaa;">Songkran Holiday Sale!</h3>
+                                <p style="font-size:0.9rem; color:#bbb;">ลดทันที 300 บาท เมื่อจองครบ 2,000 บาท • 12-16 เม.ย. 69</p>
+                                <div style="margin-top:15px;">
+                                    <span class="badge" style="background:#eee; color:#aaa;">เร็วๆ นี้</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-right">
+                        <div class="summary-card">
+                            <h4 class="summary-title">ตั้งค่ารับข่าวสาร</h4>
+                            <label style="display:flex; gap:10px; margin-bottom:10px;"><input type="checkbox" checked> โปรโมชันส่วนลดพิเศษ</label>
+                            <label style="display:flex; gap:10px; margin-bottom:10px;"><input type="checkbox" checked> โปรโมชันวันหยุดยาว</label>
+                            <label style="display:flex; gap:10px; margin-bottom:10px;"><input type="checkbox"> ข่าวสารทั่วไป</label>
+                            <label style="display:flex; gap:10px; margin-bottom:10px;"><input type="checkbox"> แจ้งเตือนผ่าน SMS</label>
+                            <button class="btn-confirm-booking" style="font-size:1rem; padding:10px; margin-top:10px;">บันทึกการตั้งค่า</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="section-profile" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px;">ข้อมูลส่วนตัว</h2>
+                <p style="color:#888; margin-bottom:25px; font-family:'Kanit',sans-serif;">จัดการและแก้ไขข้อมูลบัญชีของคุณ</p>
+
+                <div style="background: #6b4e23; border-radius: 15px; padding: 20px; color: white; display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                        <img src="/icon/User.png" class="avatar profile-main-avatar" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid #fff; object-fit: cover;">
+                        <button type="button" id="profile-image-button" class="btn-review-filled" style="padding:6px 12px;font-size:0.75rem;">เปลี่ยนรูปโปรไฟล์</button>
+                    </div>
+                    <div>
+                        <h3 id="profile-header-name" style="margin-bottom: 5px; font-size: 1.5rem; font-family:'Kanit',sans-serif; font-weight:700;">น้ำแดงซ่า</h3>
+                        <p id="profile-rental-summary" style="font-size: 0.85rem; color: #ddd; margin-bottom: 10px; font-family:'Kanit',sans-serif;">สมาชิก CAMP PA • เช่าแล้ว 0 ครั้ง</p>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <span class="badge" style="background: rgba(255,255,255,0.2); color: white; font-family:'Kanit',sans-serif;">🥈 Silver Member</span>
+                            <span id="profile-points-badge" class="badge" style="background: rgba(255,255,255,0.2); color: white; font-family:'Kanit',sans-serif;">⭐ 0 แต้ม</span>
+                            <span class="badge" style="background: #4a6741; color: white; font-family:'Kanit',sans-serif;">ยืนยันอีเมลแล้ว</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #a16c14, #d49c3a); border-radius: 15px; padding: 25px; color: white; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                        <p style="font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 5px; opacity: 0.9; font-family:'Kanit',sans-serif;">🥈 SILVER MEMBER</p>
+                        <h3 id="profile-card-name" style="font-size: 1.2rem; margin-bottom: 5px; font-family:'Kanit',sans-serif; font-weight:700;">น้ำแดงซ่า</h3>
+                        <h2 id="profile-card-points" style="font-size: 2.2rem; margin-top: 5px; font-family:'Kanit',sans-serif; font-weight:700;">0 <span style="font-size: 1rem; font-weight: 400; opacity: 0.8;">แต้มสะสม</span></h2>
+                    </div>
+                    <div style="text-align: right; font-size: 0.85rem; opacity: 0.9; line-height: 1.6; font-family:'Kanit',sans-serif;">
+                        <p>MEMBER ID: CTH-00284</p>
+                        <p>หมดอายุ: ธ.ค. 2570</p>
+                    </div>
+                </div>
+
+                <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+                    <button type="button" class="profile-tab-btn active" data-profile-target="profile-tab-info" onclick="profileOpenTab('profile-tab-info')">ข้อมูลส่วนตัว</button>
+                    <button type="button" class="profile-tab-btn" data-profile-target="profile-tab-emergency" onclick="profileOpenTab('profile-tab-emergency')">ผู้ติดต่อฉุกเฉิน</button>
+                    <button type="button" class="profile-tab-btn" data-profile-target="profile-tab-security" onclick="profileOpenTab('profile-tab-security')">รหัสผ่าน</button>
+                    <button type="button" class="profile-tab-btn" data-profile-target="profile-tab-connected" onclick="profileOpenTab('profile-tab-connected')">บัญชีเชื่อมต่อ</button>
+                </div>
+
+                <div class="checkout-grid profile-tab-layout" style="grid-template-columns: 2fr 1fr;">
+                    <div class="checkout-left">
+                        <div class="checkout-card" data-profile-tab="profile-tab-info" style="margin-bottom: 20px;">
+                            <h4 class="form-section-title" style="font-family:'Kanit',sans-serif; font-weight:600;">แก้ไขข้อมูลส่วนตัว</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                                <div>
+                                    <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">ชื่อ</label>
+                                    <input type="text" id="profile-firstname" class="inline-address" value="น้ำแดง" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                                </div>
+                                <div>
+                                    <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">นามสกุล</label>
+                                    <input type="text" id="profile-lastname" class="inline-address" value="ซ่า" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">ชื่อเล่น / ชื่อที่ต้องการให้เรียก</label>
+                                <input type="text" id="profile-nickname" class="inline-address" value="น้ำแดงซ่า" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">เบอร์โทรศัพท์</label>
+                                <input type="text" id="profile-phone" class="inline-address" value="081-234-5678" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">อีเมล</label>
+                                <input type="email" id="profile-email" class="inline-address" value="namdaeng@email.com" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">วันเกิด</label>
+                                <input type="date" id="profile-birthday" class="inline-address" value="2000-01-01" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">เพศ</label>
+                                <select id="profile-gender" class="inline-address" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                                    <option>ไม่ระบุ</option><option>ชาย</option><option>หญิง</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom: 25px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">ที่อยู่ (สำหรับส่งของรางวัล)</label>
+                                <textarea id="profile-address" class="inline-address" rows="3" style="width:100%; resize:none; font-family:'Kanit',sans-serif; font-size:1rem;">123/45 ถ.แคมป์ปิ้ง ต.กางเต็นท์ อ.เมือง จ.เชียงใหม่ 50000</textarea>
+                            </div>
+                            <div style="display: flex; gap: 15px;">
+                                <button class="btn-confirm-booking" onclick="profileSaveInfo()" style="width: auto; padding: 10px 30px; font-family:'Kanit',sans-serif; font-size:1rem; font-weight:600;">บันทึกข้อมูล</button>
+                                <button class="btn-review-filled" onclick="profileCancelInfo()" style="width: auto; padding: 10px 30px; background: #fff; color: #555; border: 1px solid #ccc; font-family:'Kanit',sans-serif; font-size:1rem;">ยกเลิก</button>
+                            </div>
+                        </div>
+
+                        <div class="checkout-card" data-profile-tab="profile-tab-security">
+                            <h4 class="form-section-title" style="font-family:'Kanit',sans-serif; font-weight:600;">เปลี่ยนรหัสผ่าน</h4>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">รหัสผ่านปัจจุบัน</label>
+                                <input type="password" id="profile-pw-current" class="inline-address" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">รหัสผ่านใหม่</label>
+                                <input type="password" id="profile-pw-new" class="inline-address" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                            </div>
+                            <div style="margin-bottom: 25px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500; font-family:'Kanit',sans-serif; font-size:0.95rem;">ยืนยันรหัสผ่านใหม่</label>
+                                <input type="password" id="profile-pw-confirm" class="inline-address" style="font-family:'Kanit',sans-serif; font-size:1rem; width:100%;">
+                            </div>
+                            <button class="btn-confirm-booking" onclick="profileChangePassword()" style="width: auto; padding: 10px 30px; background: #6b4e23; font-family:'Kanit',sans-serif; font-size:1rem; font-weight:600;">เปลี่ยนรหัสผ่าน</button>
+                        </div>
+                    </div>
+
+                    <div class="checkout-right">
+                        <div class="summary-card" data-profile-tab="profile-tab-emergency" style="margin-bottom: 20px;">
+                            <h4 class="summary-title" style="font-family:'Kanit',sans-serif;">ผู้ติดต่อฉุกเฉิน</h4>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-size:0.9rem; font-family:'Kanit',sans-serif;">ชื่อผู้ติดต่อ</label>
+                                <input type="text" id="profile-ec-name" class="inline-address" style="padding: 8px; font-family:'Kanit',sans-serif; font-size:0.95rem; width:100%;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-size:0.9rem; font-family:'Kanit',sans-serif;">ความสัมพันธ์</label>
+                                <input type="text" id="profile-ec-relation" class="inline-address" style="padding: 8px; font-family:'Kanit',sans-serif; font-size:0.95rem; width:100%;">
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label style="display:block; margin-bottom:5px; font-size:0.9rem; font-family:'Kanit',sans-serif;">เบอร์โทร</label>
+                                <input type="text" id="profile-ec-phone" class="inline-address" style="padding: 8px; font-family:'Kanit',sans-serif; font-size:0.95rem; width:100%;">
+                            </div>
+                            <button class="btn-confirm-booking" onclick="profileSaveEmergency()" style="width: auto; padding: 8px 30px; font-size: 0.9rem; background: #6b4e23; font-family:'Kanit',sans-serif; font-weight:600;">บันทึก</button>
+                        </div>
+
+                        <div class="summary-card" data-profile-tab="profile-tab-connected">
+                            <h4 class="summary-title" style="font-family:'Kanit',sans-serif;">บัญชีที่เชื่อมต่อ</h4>
+                            
+                            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">
+                                <div>
+                                    <strong style="display:block; font-family:'Kanit',sans-serif;">LINE</strong>
+                                    <span style="font-size:0.8rem; color:#888; font-family:'Kanit',sans-serif;">somchai_line</span>
+                                </div>
+                                <span class="badge" style="background:#fff; border:1px solid #ddd; color:#555; font-size: 0.75rem; font-family:'Kanit',sans-serif;">✓ เชื่อมต่อแล้ว</span>
+                            </div>
+                            
+                            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:15px; margin-bottom:15px;">
+                                <div>
+                                    <strong style="display:block; font-family:'Kanit',sans-serif;">Facebook</strong>
+                                    <span style="font-size:0.8rem; color:#888; font-family:'Kanit',sans-serif;">ยังไม่ได้เชื่อมต่อ</span>
+                                </div>
+                                <button class="btn-review-filled" style="padding: 5px 15px; font-size: 0.75rem; border:none; background:#e0f0e0; color:#4a6741; font-family:'Kanit',sans-serif;">เชื่อมต่อเลย</button>
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <div>
+                                    <strong style="display:block; font-family:'Kanit',sans-serif;">Google</strong>
+                                    <span style="font-size:0.8rem; color:#888; font-family:'Kanit',sans-serif;">somchai@gmail.com</span>
+                                </div>
+                                <span class="badge" style="background:#fff; border:1px solid #ddd; color:#555; font-size: 0.75rem; font-family:'Kanit',sans-serif;">✓ เชื่อมต่อแล้ว</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-settings" class="dash-section" style="display:none;">
+                <h2 class="dashboard-title" style="padding-top:20px; margin-bottom: 20px;">การตั้งค่า</h2>
+                
+                <div class="checkout-card" style="padding: 0; overflow: hidden; margin-bottom: 20px;">
+                    
+                    <div style="padding: 20px 25px; background: #fff;">
+                        <h4 style="color: var(--green-dark); font-size: 1.15rem; margin-bottom: 15px;">บัญชี</h4>
+                        <div style="border-top: 1px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #444; font-size: 1rem;">แก้ไขวิธีการเข้าสู่ระบบ</span>
+                            <button style="background: transparent; border: 1px solid var(--green-primary); color: var(--green-primary); padding: 6px 20px; border-radius: 20px; cursor: pointer; font-family: 'Kanit', sans-serif; display: flex; align-items: center; gap: 8px;">
+                                แก้ไข <span style="font-size: 0.9rem;">📝</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="padding: 20px 25px; border-top: 8px solid #f9f9f9; background: #fff;">
+                        <h4 style="color: var(--green-dark); font-size: 1.15rem; margin-bottom: 15px;">ภาษา</h4>
+                        <div style="border-top: 1px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <span style="font-size: 1.8rem; color: var(--green-dark);">🌐</span>
+                                <span style="color: #444; font-size: 1rem;">เลือกภาษา</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 15px; font-weight: bold;">
+                                <span style="color: var(--green-dark); cursor: pointer; font-size: 1.1rem; opacity: 0.7;">EN</span>
+                                <span style="background: var(--green-primary); color: white; padding: 6px 18px; border-radius: 20px; cursor: pointer; font-size: 1.1rem;">TH</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="padding: 20px 25px; border-top: 8px solid #f9f9f9; background: #fff;">
+                        <h4 style="color: var(--green-dark); font-size: 1.15rem; margin-bottom: 15px;">การชำระเงิน</h4>
+                        <div style="border-top: 1px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <span style="color: #444; font-size: 1rem;">ช่องทางการชำระ</span>
+                            <button style="background: transparent; border: 1px solid var(--green-primary); color: var(--green-primary); padding: 6px 20px; border-radius: 20px; cursor: pointer; font-family: 'Kanit', sans-serif; display: flex; align-items: center; gap: 8px;">
+                                แก้ไข <span style="font-size: 0.9rem;">📝</span>
+                            </button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #444; font-size: 1rem;">รองรับ QR Code และโอนผ่านธนาคารเท่านั้น</span>
+                            <span style="color: var(--green-dark); font-weight: 600;">พร้อมใช้งาน</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin-bottom: 40px;">
+                    <button onclick="handleLogout()" style="background: #c62828; color: white; border: none; padding: 12px 40px; border-radius: 30px; font-size: 1.1rem; font-family: 'Kanit', sans-serif; cursor: pointer; font-weight: 500; box-shadow: 0 4px 10px rgba(198, 40, 40, 0.2); transition: transform 0.2s;">
+                        ออกจากระบบ
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+<footer id="about-us">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>หมวดหมู่สินค้า</h4>
+            <ul>
+                <li><a href="rental.html?category=tent">เต็นท์และอุปกรณ์กำบัง</a></li>
+                <li><a href="rental.html?category=sleeping">อุปกรณ์สำหรับนอน</a></li>
+                <li><a href="rental.html?category=power">อุปกรณ์ไฟฟ้า</a></li>
+                <li><a href="rental.html?category=kitchen">อุปกรณ์ทำครัว</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ส่วนสนับสนุนลูกค้า</h4>
+            <ul>
+                <li><a href="FQA.html">คำถามที่พบบ่อย (FAQ)</a></li>
+                <li><a href="policy.html">นโยบายการเช่า</a></li>
+                <li><a href="Home.html#contact-us">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ช่องทางติดต่อ</h4>
+            <ul>
+                <li><a href="https://facebook.com/camppa" target="_blank">Facebook: CAMP PA</a></li>
+                <li><a href="https://line.me/R/ti/p/@camppa" target="_blank">Line: @camppa</a></li>
+                <li><a href="tel:0812345678">โทร: 08x-xxx-xxxx</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/site-actions.js"></script>
+</body>
+</html>
+
+
+

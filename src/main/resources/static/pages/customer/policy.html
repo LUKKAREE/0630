@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Policy - CAMP PA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #8ba53e;
+            --green-dark: #4a6741;
+            --bg-cream: #f5f1e8;
+            --gold: #d4a742;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background-color: var(--bg-cream); color: #333; line-height: 1.8; }
+
+         /* ===== NAVBAR ===== */
+        nav {
+            background: var(--green-primary); 
+            padding: 0 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-logo img { height: 45px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+        .nav-links a { 
+            color: white !important; 
+            text-decoration: none !important; 
+            font-size: 0.9rem; 
+            font-weight: 300; 
+            transition: 0.3s;
+        }
+        .nav-links a:hover { opacity: 0.8; }
+
+        .user-profile { display: flex; align-items: center; gap: 10px; }
+        .nav-icon { height: 20px; cursor: pointer; }
+        .avatar { height: 30px; border-radius: 50%; }
+
+        /* Policy Content Container */
+        .policy-container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 50px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            min-height: 80vh; /* จองพื้นที่ให้ยาวห่างจาก Footer */
+        }
+
+        .policy-header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px solid var(--bg-cream);
+            padding-bottom: 30px;
+        }
+
+        .policy-header h1 {
+            color: var(--green-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .policy-section {
+            margin-bottom: 40px;
+        }
+
+        .policy-section h2 {
+            color:#4a6741;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-section h2::before {
+            content: "";
+            width: 5px;
+            height: 25px;
+            background: var(--green-primary);
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        .policy-section p, .policy-section ul {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            padding-left: 15px;
+        }
+
+        .policy-section ul {
+            list-style: none;
+        }
+
+        .policy-section li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .policy-section li::before {
+            content: "•";
+            color: var(--green-primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .important-note {
+            background: #fff9eb;
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* ===== FOOTER ===== */
+        footer { background: #2d1e12; color: #b5a491; padding: 80px 10% 40px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 25px; font-size: 1.1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; font-size: 0.9rem; transition: 0.3s; cursor: pointer; }
+        .footer-col li:hover { color: white; padding-left: 5px; }
+        .footer-brand { 
+            text-align: center; margin-top: 60px; padding-top: 30px; 
+            border-top: 1px solid rgba(255,255,255,0.05); font-weight: 700; font-size: 1.5rem; color: #4a3621;
+        }
+            /* ล้างสีน้ำเงินและขีดเส้นใต้ของลิงก์ใน Footer */
+    .footer-col ul li a {
+        color: inherit; /* ใช้สีตามสีของตัวแม่ (footer-col) */
+        text-decoration: none; /* เอาขีดเส้นใต้ออก */
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    /* เมื่อเอาเมาส์ไปวาง ให้เปลี่ยนเป็นสีขาวเหมือนเดิม */
+    .footer-col li:hover a {
+        color: white;
+    }
+
+
+
+    </style>
+</head>
+<body>
+
+    <nav>
+    <div class="nav-logo">
+        <a href="Home.html"><img src="/icon/โลโก้.png" alt="CAMP PA"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="Home.html">หน้าแรก</a></li>
+        <li><a href="rental.html">อุปกรณ์ให้เช่า</a></li>
+        <li><a href="Home.html#how-to-rent">วิธีการเช่า</a></li>   <!-- เพิ่ม Home.html# -->
+        <li><a href="Home.html#about-us">เกี่ยวกับเรา</a></li> 
+        
+        <li id="guest-menu" style="display:none;">
+            <a href="login.html">เข้าสู่ระบบ</a>
+        </li>
+        
+        <li id="user-menu" style="display:none;">
+            <div class="user-profile" style="display:flex; align-items:center; gap:10px;">
+                <img src="/icon/message.png" class="nav-icon" alt="Chat" onclick="toggleChat()" style="cursor:pointer; width:22px;">
+                <a href="Booking.html#profile" title="ข้อมูลส่วนตัว"><img src="/icon/User.png" class="avatar" alt="User" style="width:30px; height:30px; border-radius:50%; cursor:pointer;"></a> 
+                <span id="display-username" style="color:white; font-weight:bold;">ชื่อผู้เช่า</span>
+                <a href="javascript:void(0)" onclick="handleLogout()" style="color:#ff4d4d; font-size:0.75rem; text-decoration:none; margin-left:5px;">[ออกจากระบบ]</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+    <div class="policy-container">
+        <div class="policy-header">
+            <h1>นโยบายการเช่าอุปกรณ์</h1>
+            <p>กรุณาอ่านและทำความเข้าใจเงื่อนไขก่อนดำเนินการเช่า</p>
+        </div>
+
+        <section class="policy-section">
+            <h2>1. การจองและชำระเงิน</h2>
+            <ul>
+                <li>การจองจะสมบูรณ์เมื่อลูกค้าชำระเงินค่าเช่าเต็มจำนวน</li>
+                <li>ลูกค้าต้องวางเงินมัดจำอุปกรณ์ 50% ของราคาเช่า (หรือตามที่ระบุ) ณ วันที่รับอุปกรณ์</li>
+                <li>สงวนสิทธิ์ให้คิวแก่ลูกค้าที่ชำระเงินเข้ามาก่อนตามลำดับ</li>
+            </ul>
+        </section>
+
+        <section class="policy-section">
+            <h2>2. การรับและส่งคืนอุปกรณ์</h2>
+            <ul>
+                <li>รับอุปกรณ์ได้ที่หน้าร้านตั้งแต่เวลา 09:00 - 21:00 น.</li>
+                <li>กรณีคืนอุปกรณ์ล่าช้ากว่ากำหนด ทางร้านขอคิดค่าปรับรายวันตามราคาเช่าปกติ</li>
+                <li>หากต้องการขยายเวลาเช่า กรุณาแจ้งล่วงหน้าอย่างน้อย 24 ชั่วโมง</li>
+            </ul>
+        </section>
+
+        <section class="policy-section">
+            <h2>3. การดูแลรักษาและความเสียหาย</h2>
+            <ul>
+                <li>ลูกค้าไม่ต้องทำความสะอาดอุปกรณ์ล้ำลึกก่อนคืน แต่ควรขจัดดินหรือเศษขยะออกเบื้องต้น</li>
+                <li>กรณีอุปกรณ์เสียหายจากการใช้งานปกติ (เช่น ซิปฝืดตามอายุงาน) ทางร้านไม่คิดค่าใช้จ่าย</li>
+                <li>หากอุปกรณ์ชำรุดหนัก สูญหาย หรือเสียหายจากการใช้งานผิดประเภท ลูกค้าต้องรับผิดชอบค่าซ่อมแซมหรือค่าอุปกรณ์ตามราคาทุน</li>
+            </ul>
+            <div class="important-note">
+                *ทางร้านมีการตรวจสอบสภาพอุปกรณ์ร่วมกับลูกค้าทุกครั้งก่อนส่งมอบและรับคืน
+            </div>
+        </section>
+
+        <section class="policy-section">
+            <h2>4. การยกเลิกการเช่า</h2>
+            <ul>
+                <li>ยกเลิกล่วงหน้า 7 วันขึ้นไป: คืนเงินเต็มจำนวน</li>
+                <li>ยกเลิกล่วงหน้า 3-6 วัน: คืนเงิน 50% ของค่าเช่า</li>
+                <li>ยกเลิกล่วงหน้าน้อยกว่า 3 วัน: ขอสงวนสิทธิ์ไม่คืนเงินค่าเช่า</li>
+            </ul>
+        </section>
+    </div>
+
+<footer id="about-us">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>หมวดหมู่สินค้า</h4>
+            <ul>
+                <li><a href="rental.html?category=tent">เต็นท์และอุปกรณ์กำบัง</a></li>
+                <li><a href="rental.html?category=sleeping">อุปกรณ์สำหรับนอน</a></li>
+                <li><a href="rental.html?category=power">อุปกรณ์ไฟฟ้า</a></li>
+                <li><a href="rental.html?category=kitchen">อุปกรณ์ทำครัว</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ส่วนสนับสนุนลูกค้า</h4>
+            <ul>
+                <li><a href="FQA.html">คำถามที่พบบ่อย (FAQ)</a></li>
+                <li><a href="policy.html">นโยบายการเช่า</a></li>
+                <li><a href="Home.html#contact-us">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ช่องทางติดต่อ</h4>
+            <ul>
+                <li><a href="https://facebook.com/camppa" target="_blank">Facebook: CAMP PA</a></li>
+                <li><a href="https://line.me/R/ti/p/@camppa" target="_blank">Line: @camppa</a></li>
+                <li><a href="tel:0812345678">โทร: 08x-xxx-xxxx</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script>
+      function checkLoginStatus() {
+    const activeUser = localStorage.getItem("currentUser");
+    const guestMenu = document.getElementById("guest-menu");
+    const userMenu = document.getElementById("user-menu");
+    const displayUser = document.getElementById("display-username");
+
+    if (activeUser) {
+        if (guestMenu) guestMenu.style.display = "none";
+        if (userMenu) userMenu.style.display = "flex";
+        if (displayUser) displayUser.innerText = activeUser;
+    } else {
+        if (guestMenu) guestMenu.style.display = "block";
+        if (userMenu) userMenu.style.display = "none";
+    }
+}
+
+ function handleLogout() {
+    if (confirm("คุณต้องการออกจากระบบใช่หรือไม่?")) {
+        // ลบชื่อผู้ใช้ที่กำลังใช้งานอยู่ออก (เพื่อให้ระบบรู้ว่าไม่มีคนใช้แล้ว)
+        localStorage.removeItem("currentUser"); 
+        localStorage.removeItem("currentUserId");
+        localStorage.removeItem("auth_token");
+        localStorage.removeItem("user_name");
+        localStorage.removeItem("user_pass");
+        
+        alert("ออกจากระบบเรียบร้อย");
+        window.location.reload(); 
+    }
+}
+
+window.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+     document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+</script>
+    <script src="/assets/js/site-actions.js"></script>
+</body>
+</html>
+
+

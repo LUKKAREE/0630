@@ -1,0 +1,1258 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าแรก | CAMP PA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #8ba53e;
+            --green-dark: #4a6741;
+            --bg-cream: #f5f1e8;
+            --gold: #d4a742;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        body { background-color: var(--bg-cream); color: #333; line-height: 1.6; }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background: var(--green-primary); 
+            padding: 0 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-logo img { height: 45px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+        .nav-links a { 
+            color: white !important; 
+            text-decoration: none !important; 
+            font-size: 0.9rem; 
+            font-weight: 300; 
+            transition: 0.3s;
+        }
+        .nav-links a:hover { opacity: 0.8; }
+
+        .user-profile { display: flex; align-items: center; gap: 10px; }
+        .nav-icon { height: 20px; cursor: pointer; }
+        .avatar { height: 30px; border-radius: 50%; }
+
+        
+
+        /* ===== SLIDER ===== */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            background: #000;
+        }
+        .slides { display: none; width: 100%; height: 100%; position: relative; }
+        .slides.active { display: block; animation: fade 1s; }
+        .slides img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+        .slides-text {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center; color: white; width: 80%;
+        }
+        .slides-text h2 { font-size: 3rem; margin-bottom: 10px; font-weight: 700; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .slides-text p { font-size: 1.2rem; font-weight: 300; }
+        .prev, .next {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.2); color: white; border: none;
+            padding: 15px; cursor: pointer; font-size: 20px; border-radius: 50%;
+            transition: 0.3s;
+        }
+        .prev:hover, .next:hover { background: rgba(255,255,255,0.4); }
+        .next { right: 20px; } .prev { left: 20px; }
+
+        /* ===== SEARCH SECTION (แยกออกมาเด่นๆ) ===== */
+        .search-section {
+            background: white;
+            padding: 40px 10%;
+            margin-top: -30px; /* ให้เกยขึ้นไปบน Slider เล็กน้อย */
+            position: relative;
+            z-index: 10;
+            width: 85%;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .search-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .search-box {
+            flex: 1;
+            display: flex;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-right: 10px;
+        }
+        .search-box input { flex:1; border: none; padding: 12px 20px; outline: none; font-size: 1rem; }
+        .btn-search { background: var(--green-primary); color: white; border: none; padding: 0 25px; cursor: pointer; }
+        
+        .filter-options { flex: none; display: flex; gap: 10px; }
+        .filter-options select, .filter-options input {
+            flex: none; padding: 10px; border: 1px solid #ddd; border-radius: 10px; outline: none; color: #666;
+        }
+
+        /* ===== TRUST / SERVICE SECTION ===== */
+        .service-proof {
+            padding: 48px 10% 20px;
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .proof-card {
+            background: #fff;
+            border: 1px solid rgba(74, 103, 65, 0.12);
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 12px 28px rgba(45, 30, 18, 0.06);
+        }
+
+        .proof-number {
+            display: block;
+            color: var(--green-dark);
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .proof-card h3 {
+            color: #4b3621;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .proof-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .service-panel {
+            margin-top: 26px;
+            background: #4a6741;
+            color: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1.1fr 1.9fr;
+            gap: 28px;
+            align-items: center;
+            box-shadow: 0 18px 40px rgba(74, 103, 65, 0.18);
+        }
+
+        .service-panel h2 {
+            font-size: 1.8rem;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .service-panel p {
+            color: rgba(255,255,255,0.82);
+            font-size: 0.95rem;
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .service-item {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .service-item strong {
+            display: block;
+            color: #fff;
+            font-size: 0.98rem;
+            margin-bottom: 5px;
+        }
+
+        .service-item span {
+            color: rgba(255,255,255,0.76);
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        /* ===== PROMOTION SECTION ===== */
+        .promo-section { padding: 60px 10% 20px; }
+        .promo-banner {
+            background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 100%), 
+                        url('https://images.unsplash.com/photo-1537225228614-56cc3556d7ed?q=80&w=2070');
+            background-size: cover; background-position: center;
+            border-radius: 25px; padding: 80px 60px; color: white;
+        }
+        .promo-content { max-width: 500px; }
+        .tag { background: #ff4d4d; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .promo-content h2 { font-size: 2.5rem; margin: 15px 0; line-height: 1.2; }
+        .btn-promo {
+            background: var(--gold); color: white; border: none;
+            padding: 12px 35px; border-radius: 30px; font-size: 1rem;
+            margin-top: 20px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-promo:hover { background: #b88f36; transform: scale(1.05); }
+
+        /* ===== PRODUCT GRID ===== */
+        .container { padding: 60px 10%; }
+        .section-title { text-align: center; font-size: 2.2rem; color: #4b3621; margin-bottom: 40px; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+                /* บังคับให้การ์ดรองรับการลอยทับ */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            position: relative; 
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+            height: fit-content; 
+            overflow: visible !important; /* เปิดทางให้ของที่ลอยแสดงผลได้ */
+            z-index: 1;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .product-image { width: 100%; height: 220px; padding: 20px; background: #fff; }
+        .product-image img { width: 100%; height: 100%; object-fit: contain; }
+        /* จัดวางตำแหน่งส่วนข้อมูลสินค้า */
+        .product-info {
+            position: relative; /* สำคัญ: เพื่อให้ตำแหน่งจำนวนชิ้นอ้างอิงกับกรอบนี้ */
+            padding: 25px;
+            text-align: center;
+            padding-bottom: 45px; /* เว้นที่ว่างด้านล่างเพื่อให้ตัวหนังสือไม่ทับปุ่ม */
+        }
+        .btn-rent {
+            background: var(--gold); color: white; border: none;
+            padding: 10px 30px; border-radius: 20px; margin-top: 15px; cursor: pointer;
+            transition: 0.3s; width: 100%;
+        }
+        .btn-rent:hover { background: #b88f36; }
+
+        .details-toggle {
+            background: #ffffff; /* เปลี่ยนเป็นสีขาวให้เนียนกับกล่อง info */
+            padding: 12px;
+            font-size: 0.85rem;
+            color: #888;
+            cursor: pointer;
+            border-top: 1px solid #eee;
+            text-align: center;
+            border-radius: 0 0 20px 20px; /* ทำให้มุมล่างมน */
+        }
+        
+       /* ตั้งค่ากล่องเนื้อหาให้ลอย (Absolute) */
+        .details-content {
+            position: absolute;
+            top: 100%; /* ให้เริ่มลอยต่อจากขอบล่างของปุ่ม */
+            left: 0;
+            width: 100%;
+            background: white;
+            z-index: 100;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-radius: 0 0 20px 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+       .details-content.show {
+            max-height: 400px !important;
+            overflow-y: auto !important; 
+            border-top: 1px solid #eee;
+        }
+
+        .inner-padding {
+            padding: 20px;
+            text-align: left; /* ให้หัวข้อย่อยชิดซ้ายจะอ่านง่ายกว่า */
+        }
+
+        .inner-padding p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer { background: #2d1e12; color: #b5a491; padding: 80px 10% 40px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 25px; font-size: 1.1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; font-size: 0.9rem; transition: 0.3s; cursor: pointer; }
+        .footer-col li:hover { color: white; padding-left: 5px; }
+        .footer-brand { 
+            text-align: center; margin-top: 60px; padding-top: 30px; 
+            border-top: 1px solid rgba(255,255,255,0.05); font-weight: 700; font-size: 1.5rem; color: #4a3621;
+        }
+            /* ล้างสีน้ำเงินและขีดเส้นใต้ของลิงก์ใน Footer */
+    .footer-col ul li a {
+        color: inherit; /* ใช้สีตามสีของตัวแม่ (footer-col) */
+        text-decoration: none; /* เอาขีดเส้นใต้ออก */
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    /* เมื่อเอาเมาส์ไปวาง ให้เปลี่ยนเป็นสีขาวเหมือนเดิม */
+    .footer-col li:hover a {
+        color: white;
+    }
+    
+
+        /* ทำให้การเลื่อนหน้าจอมีความนุ่มนวล */
+html {
+    scroll-behavior: smooth;
+}
+
+.steps-section {
+    padding: 80px 10%;
+    background-color: var(--bg-cream); /* ใช้สีเดียวกับพื้นหลังเว็บ */
+}
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.step-card {
+    background: transparent;
+    text-align: left;
+}
+
+.step-icon {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.step-icon img {
+    max-width: 100%;
+    height: auto;
+}
+
+.step-card h3 {
+    color: var(--green-dark);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center; /* หัวข้อให้อยู่ตรงกลางตามรูป */
+}
+
+.step-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.step-card li {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #555;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 15px;
+}
+
+/* ใส่จุดหน้าหัวข้อย่อย */
+.step-card li::before {
+    content: "•";
+    color: var(--green-primary);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.step-card li strong {
+    color: #333;
+}
+
+/* ปรับแต่งสถานะคงเหลือให้จิ๋วลงทั้งแถว */
+        .stock-status {
+            position: absolute !important;
+            bottom: 12px !important;
+            right: 20px !important;
+            
+            /* ใช้หน่วย px เพื่อให้เห็นความต่างชัดเจน และใส่ !important เพื่อบังคับ */
+            font-size: 15px !important; 
+            
+            color: #a0a0a0 !important;
+            margin: 0 !important;
+            font-weight: 300 !important;
+            line-height: 1 !important; /* บีบระยะบรรทัดไม่ให้กินพื้นที่ */
+        }
+
+        /* ส่วนตัวเลข ให้เล็กตามตัวหนังสือข้างหน้า */
+        .stock-count {
+            font-size: 15px !important;
+            color: #a0a0a0 !important;
+            font-weight: 300 !important;
+        }
+
+        /* จัด Layout ให้แบ่งซ้าย-ขวา */
+.founder-section {
+    display: flex;
+    align-items: center; /* จัดให้รูปกับข้อความอยู่กึ่งกลางแนวนอนพร้อมกัน */
+    justify-content: space-between;
+    /* ปรับ Layout รวมให้สมดุลเมื่อรูปกว้างขึ้น */
+    gap: 0px; /* ลดระยะห่างระหว่างรูปกับข้อความลงนิดหน่อยถ้ารูปมันใหญ่ขึ้น */
+    padding: 80px 8%; /* ขยายพื้นที่ด้านข้างออกไปอีกนิด */
+}
+
+
+/* ส่วนรูปภาพ */
+.founder-img-wrap {
+    flex: 1;
+    position: relative;
+}
+
+/* ค้นหาอันเดิมในหน้า Home.html ของคุณแล้ววางทับครับ */
+.founder-img-wrap img {
+    width: 100%;
+    /* max-width เดิม 500px อาจจะกว้างไปสำหรับรูปทรงตั้ง ให้ลองปรับลดลงครับ */
+    max-width: 450px; 
+    
+    /* --- นี่คือจุดสำคัญที่ทำให้รูปยาวขึ้น --- */
+    /* กำหนดสัดส่วน อัตราส่วน กว้าง:สูง (เช่น 2:3 หรือ 3:4 จะเป็นทรงตั้ง) */
+    aspect-ratio: 3 / 4; 
+    
+    /* บังคับให้รูปขยายเต็มพื้นที่โดยไม่เสียสัดส่วน (ตัดขอบส่วนเกินออก) */
+    object-fit: cover; 
+    
+    /* --- สไตล์เดิมที่คุณมี --- */
+    border-radius: 15px; 
+}
+
+/* ส่วนเนื้อหาข้อความ */
+.founder-story {
+    flex: 1.2;
+}
+
+.mission-line {
+    font-size: 2.2rem;
+    color: var(--green-dark);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.mission-line span {
+    color: var(--gold); /* เน้นคำสำคัญด้วยสีทอง */
+}
+
+.story-details p {
+    font-size: 1.05rem;
+    color: #555;
+    margin-bottom: 18px;
+    text-align: justify; /* จัดตัวหนังสือให้เรียบคม */
+    line-height: 1.8;
+}
+
+.signature {
+    margin-top: 30px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    border-left: 4px solid var(--gold);
+    padding-left: 15px;
+}
+
+/* ปรับแต่งให้ดูดีบนมือถือ */
+@media (max-width: 992px) {
+    .founder-section {
+        flex-direction: column;
+        padding: 60px 5%;
+        text-align: center;
+    }
+    .story-details p {
+        text-align: center;
+    }
+    .signature {
+        border-left: none;
+        padding-left: 0;
+    }
+}
+
+/* Slider เฉพาะส่วน About Us */
+.about-slider {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 4 / 3; /* ปรับให้รูปกว้างตามที่คุณต้องการ */
+    overflow: hidden;
+    border-radius: 15px;
+    display: block; /* เพิ่มเพื่อให้แน่ใจว่ากล่องกางออก */
+}
+
+.about-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out; /* ทำให้รูปจางเข้า-ออกนุ่มๆ */
+}
+
+.about-slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* คอนเทนเนอร์หลักของ Contact Us - ปรับให้ละมุนขึ้น */
+.contact-section {
+    color: #fff;
+    padding: 80px 10%; /* ปรับ Padding ให้เท่ากับส่วนอื่น */
+    text-align: center;
+}
+
+/* หัวข้อใหญ่ - ปรับขนาดให้เท่ากับส่วน About Us */
+.contact-main-title {
+    font-size: 2.2rem; /* เท่ากับ .section-title และ .mission-line */
+    color: var(--gold); /* ใช้สีทองจากตัวแปรของคุณ */
+    font-weight: 700;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+/* เพิ่มเส้นใต้หัวข้อให้เหมือนธีมเดิม */
+.contact-main-title::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--green-primary);
+}
+
+/* จัดเลย์เอาต์ 3 คอลัมน์ */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+    text-align: center; /* เปลี่ยนเป็นกึ่งกลางเพื่อให้เข้ากับหัวข้อ */
+}
+
+/* หัวข้อย่อย - ปรับให้เป็นธีมเดียวกัน */
+.contact-col h3 {
+    font-size: 1.2rem; /* ขนาดฟอนต์มาตรฐานหัวข้อย่อย */
+    color: #555;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* รายละเอียด - ปรับให้อ่านง่ายและสีไม่โดด */
+.contact-col p {
+    color: #555; 
+    line-height: 1.6;
+    font-size: 0.95rem; /* ขนาดเท่ากับเนื้อหา step-card */
+    font-weight: 300;
+}
+
+/* แผนที่ - ปรับความโค้งมนให้เท่ากับรูปใน About Us */
+.google-map {
+    width: 100%;
+    max-width: 1000px; /* คุมความกว้างไม่ให้แผ่จนเกินไป */
+    margin: 0 auto;
+    border-radius: 20px; /* มนเท่ากับการ์ดสินค้าและรูป */
+    overflow: hidden;
+    border: none;
+}
+
+.google-map iframe {
+    display: block; /* ลบช่องว่างใต้ iframe */
+}
+
+/* รองรับมือถือ */
+@media (max-width: 992px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .contact-main-title {
+        font-size: 1.8rem;
+    }
+
+    .proof-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    nav {
+        height: auto;
+        min-height: 76px;
+        padding: 8px 18px 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .nav-logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-logo img {
+        height: 38px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+    }
+
+    .nav-links li {
+        line-height: 1;
+    }
+
+    .nav-links a {
+        font-size: 0.76rem;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    .user-profile {
+        gap: 6px !important;
+    }
+
+    #display-username {
+        max-width: 64px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.78rem;
+    }
+
+    .slider-container {
+        height: 430px;
+    }
+
+    .slides-text h2 {
+        font-size: 2rem;
+    }
+
+    .search-section {
+        width: 92%;
+        padding: 24px;
+    }
+
+    .search-box {
+        min-width: 100%;
+        margin-right: 0;
+    }
+
+    .filter-options,
+    .filter-options select {
+        width: 100%;
+    }
+
+    .service-proof {
+        padding: 34px 5% 12px;
+    }
+
+    .proof-grid,
+    .service-list {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-banner {
+        padding: 54px 28px;
+    }
+}
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+    </style>
+
+    
+</head>
+
+<body>
+
+   <nav>
+    <div class="nav-logo">
+        <a href="Home.html"><img src="/icon/โลโก้.png" alt="CAMP PA"></a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="Home.html">หน้าแรก</a></li>
+        <li><a href="rental.html">อุปกรณ์ให้เช่า</a></li>
+        <li><a href="#how-to-rent">วิธีการเช่า</a></li>
+        <li><a href="#about-us">เกี่ยวกับเรา</a></li>
+        
+        <li id="guest-menu" style="display:none;">
+            <a href="login.html">เข้าสู่ระบบ</a>
+        </li>
+        
+        <li id="user-menu" style="display:none;">
+            <div class="user-profile" style="display:flex; align-items:center; gap:10px;">
+                <img src="/icon/message.png" class="nav-icon" alt="Chat" onclick="toggleChat()" style="cursor:pointer; width:22px;">
+                <a href="Booking.html#profile" title="ข้อมูลส่วนตัว"><img src="/icon/User.png" class="avatar" alt="User" style="width:30px; height:30px; border-radius:50%; cursor:pointer;"></a> 
+                <span id="display-username" style="color:white; font-weight:bold;">ชื่อผู้เช่า</span>
+                <a href="javascript:void(0)" onclick="handleLogout()" style="color:#ff4d4d; font-size:0.75rem; text-decoration:none; margin-left:5px;">[ออกจากระบบ]</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+    <div class="slider-container">
+        <div class="slides active">
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&q=80&w=2070">
+            <div class="slides-text">
+                <h2>RENT YOUR OUTDOOR ADVENTURE</h2>
+                <p>แคมป์ปิ้งง่ายๆ แค่ปลายนิ้ว</p>
+            </div>
+        </div>
+        <div class="slides">
+            <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&q=80&w=2070">
+            <div class="slides-text"><h2>EXPERIENCE THE NATURE</h2><p>เปิดประสบการณ์ใหม่ ไปกับเต็นท์คุณภาพสูง</p></div>
+        </div>
+         <div class="slides">
+            <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=2070">
+            <div class="slides-text"><h2>CAMPING GEAR FOR RENT</h2><p>อุปกรณ์ครบครัน พร้อมออกเดินทางทันที</p></div>
+        </div>
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+      
+    <div class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="home-search-input" placeholder="ค้นหาอุปกรณ์ เช่น เต็นท์, ตะเกียง...">
+                <button class="btn-search" id="home-search-btn">ค้นหา</button>
+            </div>
+            <div class="filter-options">
+                <select id="home-category-select">
+                    <option value="all">หมวดหมู่ทั้งหมด</option>
+                    <option value="tent">เต็นท์และอุปกรณ์กำบัง</option>
+                    <option value="sleeping">อุปกรณ์สำหรับนอน</option>
+                    <option value="power">อุปกรณ์ไฟฟ้า</option>
+                    <option value="kitchen">อุปกรณ์ทำครัว</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <section class="service-proof" aria-label="บริการและความน่าเชื่อถือของ CAMP PA">
+        <div class="proof-grid">
+            <div class="proof-card">
+                <span class="proof-number">120+</span>
+                <h3>รายการอุปกรณ์พร้อมเช่า</h3>
+                <p>ครอบคลุมเต็นท์ เครื่องนอน ไฟสนาม และครัวแคมป์สำหรับทริปสั้นถึงทริปยาว</p>
+            </div>
+            <div class="proof-card">
+                <span class="proof-number">4</span>
+                <h3>หมวดหมู่หลัก</h3>
+                <p>เลือกง่ายตามประเภทการใช้งาน ลดเวลาจัดของก่อนออกเดินทาง</p>
+            </div>
+            <div class="proof-card">
+                <span class="proof-number">24 ชม.</span>
+                <h3>ยืนยันรายการรวดเร็ว</h3>
+                <p>ตรวจสอบคำสั่งเช่าและแจ้งสถานะให้ลูกค้ารู้ก่อนวันรับอุปกรณ์</p>
+            </div>
+            <div class="proof-card">
+                <span class="proof-number">ทุกชิ้น</span>
+                <h3>ตรวจสภาพก่อนส่งมอบ</h3>
+                <p>อุปกรณ์ถูกเช็กจำนวน ความสะอาด และความพร้อมใช้งานก่อนถึงมือลูกค้า</p>
+            </div>
+        </div>
+
+        <div class="service-panel">
+            <div>
+                <h2>บริการครบก่อนออกทริป</h2>
+                <p>เราออกแบบขั้นตอนเช่าให้เหมือนมีทีมช่วยจัดของ ตั้งแต่เลือกอุปกรณ์ จ่ายเงิน รับของ ไปจนถึงคืนอุปกรณ์หลังจบทริป</p>
+            </div>
+            <div class="service-list">
+                <div class="service-item">
+                    <strong>สรุปรายการเช่า</strong>
+                    <span>แสดงวันเช่า จำนวน ราคา และสถานะการชำระเงินชัดเจน</span>
+                </div>
+                <div class="service-item">
+                    <strong>ระบบสมาชิก</strong>
+                    <span>เก็บโปรไฟล์ ประวัติการเช่า คะแนนสะสม และระดับสมาชิก</span>
+                </div>
+                <div class="service-item">
+                    <strong>จุดรับ-คืนชัดเจน</strong>
+                    <span>มีข้อมูลติดต่อ เวลาเปิดทำการ และแผนที่สำหรับลูกค้า</span>
+                </div>
+                <div class="service-item">
+                    <strong>ดูแลหลังการเช่า</strong>
+                    <span>รองรับการคืน ยกเลิก รีวิว และบันทึกประวัติการใช้งาน</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="promo-section">
+        <div class="promo-banner">
+            <div class="promo-content">
+                <span class="tag">HOT DEAL!</span>
+                <h2>โปรโมชั่นต้อนรับแคมป์เปอร์ใหม่</h2>
+                <p>เช่าชุด "มือใหม่หัดกาง" วันนี้ ลดทันที 15% พร้อมอุปกรณ์ครบเซ็ต!</p>
+                <button class="btn-promo">ดูรายละเอียดโปรโมชั่น</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">อุปกรณ์แนะนำ</h2>
+        <div class="product-grid">
+            <div class="product-card" data-category="tent" data-price="750">
+                <div class="product-image"><img src="/icon/TENT.jpg" alt="Tent"></div>
+                <div class="product-info">
+                    <h3>MODOFOเต็นท์ออโต้ (พักได้ 4-6 คน)</h3>
+                    <p>750บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">1</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ระบบกางอัตโนมัติ (Instant Setup):</strong><p> กางง่ายและเก็บไวภายในไม่กี่นาที เหมาะสำหรับมือใหม่และผู้ที่ต้องการความสะดวก</p>
+                        <strong>พื้นที่กว้างขวาง:</strong><p>ขนาด 200 x 200 x 145 ซม. พื้นที่ภายในโปร่งสบาย พักผ่อนได้เต็มที่</p>
+                        <strong>ระบายอากาศดีเยี่ยม:</strong><p>มาพร้อมหน้าต่างและประตูมุ้งความหนาแน่นสูง กันยุงและแมลงได้ 100% โดยที่อากาศยังถ่ายเทสะดวก</p>
+                        <strong>กันน้ำ & กันแดด:</strong><p>วัสดุผ้ากันน้ำคุณภาพสูง ทนทานต่อสภาพอากาศภายนอก</p>
+                        <strong>พกพาสะดวก:</strong><p>น้ำหนักเบาเพียง 1.8 กก. มาพร้อมกระเป๋าจัดเก็บที่ทนทาน พกพาไปได้ทุกที่</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ตัวเต็นท์ระบบออโต้ x1</p>
+                        <p>• สมอบกสำหรับยึดพื้น x1 ชุด</p>
+                        <p>• กระเป๋าสำหรับพกพา x1</p>
+
+                    </div>
+                </div>
+            </div>
+
+              <div class="product-card" data-category="power" data-price="150">
+                <div class="product-image"><img src="/icon/LED5.jpg" alt="power"></div>
+                <div class="product-info">
+                    <h3>พัดลมไอน้ำแคมป์ปิ้ง 3-in-1</h3>
+                    <p>150บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">9</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>ระบบความเย็นแบบพ่นละอองน้ำ (Misting System): </strong><p>ช่วยลดอุณหภูมิรอบข้างได้อย่างรวดเร็วด้วยละอองน้ำละเอียด ให้ความรู้สึกเย็นสดชื่นเหมือนอยู่หน้าสระน้ำ มาพร้อมถังบรรจุน้ำขนาดใหญ่ใช้งานได้ยาวนาน</p>
+                        <strong>ความจุแบตเตอรี่มหาศาล 30000mAh: </strong><p>ใช้งานได้ต่อเนื่องยาวนานเป็นพิเศษ ไม่ต้องกังวลเรื่องแบตหมดระหว่างคืน และสามารถใช้เป็น Power Bank ชาร์จมือถือหรืออุปกรณ์อื่นๆ ได้ในยามฉุกเฉิน</p>
+                        <strong>ฟังก์ชันครบวงจรในเครื่องเดียว: </strong><p>เป็นทั้งพัดลมที่ปรับความแรงได้หลายระดับ, ระบบพ่นไอน้ำ และมีไฟ LED ส่องสว่างในตัว พร้อมรีโมทคอนโทรลสำหรับควบคุมจากระยะไกล</p>
+                        <strong>ดีไซน์ถึกทนสไตล์ Outdoor: </strong><p>ตัวเครื่องผลิตจากวัสดุ ABS แข็งแรงทนทาน มีหูหิ้วสำหรับเคลื่อนย้ายได้สะดวก และหัวพัดลมปรับองศาขึ้น-ลงได้ตามต้องการ</p>
+                        <strong>แผงควบคุมอัจฉริยะ: </strong><p>แสดงสถานะการทำงานชัดเจน ใช้งานง่าย และทำงานเงียบไม่รบกวนการพักผ่อนท่ามกลางธรรมชาติ</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• พัดลมไอน้ำแคมป์ปิ้งอเนกประสงค์ x1</p>
+                        <p>• รีโมทคอนโทรลไร้สาย x1</p>
+                        <p>• สายชาร์จ USB เกรดพรีเมียม x1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="kitchen" data-price="70">
+                <div class="product-image"><img src="/icon/gas4.jpg" alt="kitchen"></div>
+                <div class="product-info">
+                    <h3>ชุดอุปกรณ์ทำครัวสแตนเลส 10 ชิ้น </h3>
+                    <p>70บ. / คืน</p>
+                    <p class="stock-status">จำนวน <span class="stock-count">12</span> ชิ้น</p>
+                    <button class="btn-rent">เช่าชิ้นนี้</button>
+                </div>
+                <div class="details-toggle" onclick="toggleDetails(this)">รายละเอียด ▼</div>
+                <div class="details-content">
+                    <div class="inner-padding">
+                        <strong>วัสดุสแตนเลส Food Grade: </strong><p>อุปกรณ์ทุกชิ้นผลิตจากสแตนเลสคุณภาพสูง แข็งแรงทนทาน ไม่เป็นสนิม และทำความสะอาดง่าย มั่นใจในความปลอดภัยต่อสุขภาพ</p>
+                        <strong>อุปกรณ์ครบครันในเซตเดียว: </strong><p>ประกอบด้วย มีดทำครัว, กรรไกรอเนกประสงค์, เขียงพลาสติกน้ำหนักเบา, ทัพพี, ตะหลิว, ที่คีบอาหาร และอุปกรณ์พื้นฐานอื่นๆ พร้อมสำหรับการทำอาหารทุกประเภท</p>
+                        <strong>กระเป๋าจัดเก็บดีไซน์มินิมอล: </strong><p>มาพร้อมกระเป๋าเก็บอุปกรณ์ที่มีช่องแยกอย่างชัดเจน ป้องกันอุปกรณ์กระแทกกันและช่วยให้หยิบใช้งานได้สะดวก ไม่ต้องรื้อค้นในกระเป๋าใหญ่</p>
+                        <strong>พกพาง่าย ประหยัดพื้นที่: </strong><p>ขนาดกะทัดรัดและมีน้ำหนักเบา เหมาะสำหรับการนำไปแคมป์ปิ้ง ปิกนิก หรือทำบาร์บีคิวที่สวนหลังบ้าน</p>
+                        <strong>ดีไซน์สวยงามเข้าคู่กัน: </strong><p>โทนสีของกระเป๋าและอุปกรณ์ดูสะอาดตา ช่วยยกระดับให้ครัวในแคมป์ของคุณดูดีและมีความเป็นมืออาชีพมากขึ้น</p>
+                        <strong>สิ่งที่จะได้รับในชุดเช่า:</strong>
+                        <p>• ชุดอุปกรณ์สแตนเลส (มีด, กรรไกร, เขียง, ทัพพี ฯลฯ) ครบชุด</p>
+                        <p>• กระเป๋าผ้าสำหรับจัดเก็บแบบมีช่องแยก x1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="how-to-rent" class="steps-section">
+    <h2 class="section-title">วิธีการเช่าอุปกรณ์แคมป์ปิ้ง ง่ายๆ ใน 4 ขั้นตอน</h2>
+    
+    <div class="steps-container">
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="/icon/c1.png" alt="Step 1"> </div>
+            <h3>1. ค้นหาและเลือกอุปกรณ์</h3>
+            <ul>
+                <li><strong>ดูแคตตาล็อก:</strong> เข้าไปเลือกดูอุปกรณ์แคมป์ปิ้งที่ต้องการจากหน้าเว็บ</li>
+                <li><strong>เช็กรายละเอียด:</strong> ตรวจสอบสเปกและคุณสมบัติของอุปกรณ์ให้มั่นใจ</li>
+                <li><strong>ลงตะกร้า:</strong> เมื่อเจอของที่ถูกใจแล้ว ให้กดเพิ่มอุปกรณ์ลงในรายการเลือกของคุณ</li>
+            </ul>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="/icon/c2.png" alt="Step 2"> </div>
+            <h3>2. เลือกวันและระบุจำนวน</h3>
+            <ul>
+                <li><strong>กำหนดระยะเวลา:</strong> เลือกวันที่เริ่มต้นและสิ้นสุดที่คุณต้องการใช้งาน</li>
+                <li><strong>ระบุจำนวน:</strong> ใส่จำนวนชิ้นของอุปกรณ์แต่ละรายการ</li>
+                <li><strong>ตรวจสอบสถานะ:</strong> ดูว่าในวันที่คุณเลือก อุปกรณ์นั้นๆ ยังว่างให้เช่าอยู่หรือไม่</li>
+            </ul>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="/icon/c3.png" alt="Step 3"> </div>
+            <h3>3. ชำระเงินและยืนยัน</h3>
+            <ul>
+                <li><strong>โอนเงิน:</strong> ชำระค่าเช่าและเงินประกันผ่านระบบออนไลน์</li>
+                <li><strong>สรุปยอด:</strong> ตรวจสอบรายการสั่งซื้อและยอดเงินทั้งหมดให้ถูกต้อง</li>
+                <li><strong>รอรับการยืนยัน:</strong> คุณจะได้รับอีเมลยืนยันการจองหลังจากทำรายการเสร็จสิ้น</li>
+            </ul>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="/icon/c4.png" alt="Step 4"> </div>
+            <h3>4. รับและคืนอุปกรณ์</h3>
+            <ul>
+                <li><strong>จุดรับของ:</strong> เดินทางไปรับอุปกรณ์ที่จุดนัดหมายตามพิกัดที่ระบุ</li>
+                <li><strong>ตรวจสอบ:</strong> เช็กสภาพอุปกรณ์ก่อนนำไปใช้งาน</li>
+                <li><strong>ส่งคืน:</strong> เมื่อใช้งานเสร็จให้นำมาคืนตามกำหนดเวลาเพื่อรับเงินประกันคืน</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<section id="about-us" class="founder-section">
+    <div class="founder-img-wrap">
+        <div class="about-slider">
+        <img src="https://cheezelooker.com/file_managers/uploads/file_managers/source/2021%20DAILY%20CULTURE/MARCH/WEEK%204/Thai%20camping/f-camp.jpg" class="about-slide active" alt="ทีมงาน CAMP PA">
+        <img src="https://cheezelooker.com/file_managers/uploads/file_managers/source/2021%20DAILY%20CULTURE/MARCH/WEEK%204/Thai%20camping/IMG_1933.JPG" class="about-slide" alt="ทีมงาน CAMP PA">
+        </div>
+    </div>
+
+    <div class="founder-story">
+        <p class="mission-line">
+            CAMP PA ตั้งใจจะเป็น <span>"เพื่อนร่วมเดินทาง"</span><br>
+            ที่ทำให้การแคมป์ปิ้งเป็นเรื่องง่ายสำหรับทุกคน<br>
+            ไม่ว่าจะมีประสบการณ์มากแค่ไหน
+        </p>
+
+        <div class="story-details">
+            <p>
+                ย้อนกลับไปตอนที่เราวางแผนทริปแคมป์ปิ้งครั้งแรก 
+                ปัญหาที่เจอไม่ใช่เรื่องของสถานที่หรือเพื่อนร่วมทาง 
+                แต่คือ <strong>"อุปกรณ์"</strong> — ต้องซื้ออะไรบ้าง? ซื้อแล้วจะใช้บ่อยแค่ไหน? 
+                งบหมดไปกับเต็นท์หนึ่งหลังก็เกินครึ่งแล้ว แถมพอซื้อมาจริงๆ ก็ไม่แน่ใจว่าเหมาะกับที่ที่จะไปหรือเปล่า
+            </p>
+
+            <p>
+                เราเลยคิดว่า ถ้ามีที่ให้ <strong>เช่าอุปกรณ์คุณภาพดีในราคาที่จับต้องได้</strong> 
+                คนที่อยากลองแคมป์ปิ้งครั้งแรกก็จะได้ไม่ต้องลังเล 
+                คนที่ไปบ่อยก็ไม่ต้องแบกอุปกรณ์เต็มรถทุกครั้ง 
+                และคนที่อยากลองอุปกรณ์ใหม่ๆ ก็ได้ทดลองก่อนตัดสินใจซื้อ
+            </p>
+
+            <p>
+                นั่นคือจุดเริ่มต้นของ <strong>CAMP PA</strong><br>
+                เราไม่ได้แค่ให้เช่าของ — เราอยากให้ทุกทริปของคุณออกมาดี 
+                ตั้งแต่วันที่วางแผน จนถึงคืนแรกที่นอนในเต็นท์ฟังเสียงธรรมชาติ
+            </p>
+        </div>
+
+        <p class="signature">— ทีมงาน CAMP PA</p>
+    </div>
+</section>
+
+<section id="contact-us" class="contact-section">
+    <h2 class="section-title">Contact Us</h2>
+    
+    <div class="contact-grid">
+        <div class="contact-col">
+            <h3>Address</h3>
+            <p>11/1 LAT KRABANG 14/1<br>
+               LAT KRABANG BANGKOK 10520<br>
+               THAILAND</p>
+        </div>
+        
+        <div class="contact-col">
+            <h3>Contact</h3>
+            <p>Tel: 095-417-1929, 081-787-4357</p>
+            <p>Email: procampingth@gmail.com</p>
+        </div>
+        
+        <div class="contact-col">
+            <h3>Opening Hours</h3>
+            <p>Mon - Sun: 09:00 am – 23:00 pm</p>
+        </div>
+    </div>
+
+    <div class="google-map">
+        <iframe
+            src="https://www.google.com/maps?q=11/1%20Lat%20Krabang%2014/1%20Bangkok%2010520%20Thailand&output=embed"
+            referrerpolicy="no-referrer-when-downgrade"
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+    </div>
+</section>
+
+    <footer id="about-us">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>หมวดหมู่สินค้า</h4>
+            <ul>
+                <li><a href="rental.html?category=tent">เต็นท์และอุปกรณ์กำบัง</a></li>
+                <li><a href="rental.html?category=sleeping">อุปกรณ์สำหรับนอน</a></li>
+                <li><a href="rental.html?category=power">อุปกรณ์ไฟฟ้า</a></li>
+                <li><a href="rental.html?category=kitchen">อุปกรณ์ทำครัว</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ส่วนสนับสนุนลูกค้า</h4>
+            <ul>
+                <li><a href="FQA.html">คำถามที่พบบ่อย (FAQ)</a></li>
+                <li><a href="policy.html">นโยบายการเช่า</a></li>
+                <li><a href="Home.html#contact-us">ติดต่อเรา</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>ช่องทางติดต่อ</h4>
+            <ul>
+                <li><a href="https://facebook.com/camppa" target="_blank">Facebook: CAMP PA</a></li>
+                <li><a href="https://line.me/R/ti/p/@camppa" target="_blank">Line: @camppa</a></li>
+                <li><a href="tel:0812345678">โทร: 08x-xxx-xxxx</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+    <script>
+    // 1. Slider Logic
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slides");
+    function changeSlide(n) {
+        if (slides.length === 0) return;
+        slides[slideIndex].classList.remove("active");
+        slideIndex = (slideIndex + n + slides.length) % slides.length;
+        slides[slideIndex].classList.add("active");
+    }
+    if (slides.length > 0) {
+        setInterval(() => changeSlide(1), 5000);
+    }
+
+    // 2. ปุ่มค้นหา และ การเลือกหมวดหมู่ (รวมให้ทำงานด้วยกัน)
+    function executeSearch() {
+        const searchInput = document.getElementById('home-search-input');
+        const categorySelect = document.getElementById('home-category-select');
+        
+        const searchTerm = searchInput ? searchInput.value.trim() : "";
+        const selectedCategory = categorySelect ? categorySelect.value : "all";
+        
+        let url = `rental.html?search=${encodeURIComponent(searchTerm)}&cat=${selectedCategory}`;
+        window.location.href = url;
+    }
+
+    // สั่งให้ปุ่มค้นหาทำงานเมื่อถูกคลิก
+    const searchBtn = document.getElementById('home-search-btn');
+    if (searchBtn) {
+        searchBtn.addEventListener('click', executeSearch);
+    }
+
+    // สั่งให้กด Enter ในช่องค้นหาได้
+    const searchInput = document.getElementById('home-search-input');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') executeSearch();
+        });
+    }
+
+    // สั่งให้หมวดหมู่ทำงานทันทีที่เลือก (Instant Filter)
+    const categorySelect = document.getElementById('home-category-select');
+    if (categorySelect) {
+        categorySelect.addEventListener('change', executeSearch);
+    }
+    document.querySelectorAll('.btn-rent').forEach(button => {
+        button.addEventListener('click', () => {
+            window.location.href = 'Booking.html#bookings';
+        });
+    });
+
+
+    // 3. toggleDetails (เปิด-ปิดรายละเอียด)
+    function toggleDetails(element) {
+        const content = element.nextElementSibling;
+        const card = element.closest('.product-card');
+        const isOpening = !content.classList.contains("show");
+
+        if (isOpening) {
+            content.classList.add("show");
+            element.innerHTML = "รายละเอียด ▲";
+            card.style.zIndex = "1000";
+            element.style.borderBottomLeftRadius = "0";
+            element.style.borderBottomRightRadius = "0";
+        } else {
+            content.classList.remove("show");
+            element.innerHTML = "รายละเอียด ▼";
+            setTimeout(() => {
+                element.style.borderBottomLeftRadius = "20px";
+                element.style.borderBottomRightRadius = "20px";
+                card.style.zIndex = "1";
+            }, 400); 
+        }
+    }
+
+
+
+    // 5. addToCart (ฟังก์ชันตะกร้าสินค้า)
+    function addToCart(name, price, img) {
+        let cart = JSON.parse(localStorage.getItem('camping_cart')) || [];
+        cart.push({ name, price, img });
+        localStorage.setItem('camping_cart', JSON.stringify(cart));
+        alert('เพิ่ม ' + name + ' ลงในตะกร้าแล้ว!');
+    }
+
+    function checkLoginStatus() {
+    // เช็คว่าตอนนี้มี "คนกำลังใช้งาน" หรือไม่
+    const activeUser = localStorage.getItem("currentUser");
+    const guestMenu = document.getElementById("guest-menu");
+    const userMenu = document.getElementById("user-menu");
+    const displayUser = document.getElementById("display-username");
+
+    if (activeUser) {
+        // มีคนใช้งานอยู่ -> โชว์ชื่อ
+        if (guestMenu) guestMenu.style.display = "none";
+        if (userMenu) userMenu.style.display = "flex";
+        if (displayUser) displayUser.innerText = activeUser;
+    } else {
+        // ไม่มีคนใช้งาน -> โชว์ปุ่มเข้าสู่ระบบ
+        if (guestMenu) guestMenu.style.display = "block";
+        if (userMenu) userMenu.style.display = "none";
+    }
+}
+
+   function handleLogout() {
+    if (confirm("คุณต้องการออกจากระบบใช่หรือไม่?")) {
+        // ลบชื่อผู้ใช้ที่กำลังใช้งานอยู่ออก (เพื่อให้ระบบรู้ว่าไม่มีคนใช้แล้ว)
+        localStorage.removeItem("currentUser"); 
+        localStorage.removeItem("currentUserId");
+        localStorage.removeItem("auth_token");
+        localStorage.removeItem("user_name");
+        localStorage.removeItem("user_pass");
+        
+        alert("ออกจากระบบเรียบร้อย");
+        window.location.reload(); 
+    }
+}
+
+    // เรียกใช้งานทันทีที่โหลดหน้าจอ
+    window.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/*หน้า Messenger (ระบบรับ-ส่งข้อความ)*/
+async function fetchEquipments() {
+    const response = await fetch('/api/equipments');
+    const data = await response.json();
+    // นำ data ที่ได้ไปสร้างเป็น Product Card ในหน้าเว็บ
+    if (typeof displayProducts === "function") displayProducts(data); 
+}
+
+
+/*ตรวจสอบ Session (เช็คว่าล็อคอินค้างไว้ไหม)*/
+async function checkSessionOnHome() {
+    const token = localStorage.getItem("auth_token"); // หรือ cookie
+    if (!token) return;
+
+    try {
+        const response = await fetch('/api/auth/validate', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        if (response.ok) {
+            const userData = await response.json();
+            // ถ้า Java บอกว่า OK ให้โชว์ชื่อผู้ใช้บน Navbar ทันที
+            localStorage.setItem("currentUser", userData.username);
+            checkLoginStatus();
+        } else {
+            // ถ้า Token หมดอายุ ให้เตะออกไปหน้า Login
+            handleLogout();
+        }
+    } catch (error) {
+        console.error("เช็คสถานะล้มเหลว:", error);
+    }
+}
+
+/*ดึงสินค้าแนะนำ/โปรโมชั่น (Featured Items)*/
+async function fetchFeaturedProducts() {
+    try {
+        const response = await fetch('/api/products/featured');
+        const products = await response.json();
+        
+        // ฟังก์ชันสำหรับเอาข้อมูลไปปั้นเป็น HTML Card ในหน้า Home
+        if (typeof renderFeaturedItems === "function") renderFeaturedItems(products);
+    } catch (error) {
+        console.error("โหลดข้อมูลสินค้าแนะนำล้มเหลว:", error);
+    }
+}
+
+
+/*ระบบค้นหา (Search Bar)*/
+async function searchEquipment(keyword) {
+    const response = await fetch(`/api/search?q=${encodeURIComponent(keyword)}`);
+    const results = await response.json();
+    
+    // พาทุกคนไปหน้า rental.html พร้อมส่งผลลัพธ์ไปโชว์
+    sessionStorage.setItem("search_results", JSON.stringify(results));
+    window.location.href = "rental.html";
+}
+</script>
+
+    <script src="/assets/js/site-actions.js"></script>
+</body>
+</html>
+
+
+

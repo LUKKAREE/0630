@@ -1,0 +1,27 @@
+# Build output
+target/
+*.class
+
+# Logs
+*.log
+*.err
+*.out
+
+# Runtime/temp files
+*.args
+*.tmp
+*.temp
+
+# IDE
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tool generated
+.github/java-upgrade/

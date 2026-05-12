@@ -1,0 +1,317 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMP PA - ลงทะเบียน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #8ba53e;
+            --green-dark: #4a6741;
+            --cream-bg: #fdfaf3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+
+        body {
+            /* ใช้รูปพื้นหลังเดียวกับในภาพ register.jpg */
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=2070') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background: #8ba53e; 
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            color: white;
+            z-index: 1000;
+        }
+        .nav-logo img { height: 45px; width: auto; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.9rem; font-weight: 300; }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        /* ฝั่งซ้าย: ข้อความต้อนรับ */
+        .welcome-section {
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .welcome-section h1 { font-size: 2.2rem; font-weight: 500; line-height: 1.2; }
+        .welcome-section .brand-name { 
+            font-size: 6rem; 
+            font-weight: 700; 
+            margin-top: 150px; /* เว้นระยะตามรูป */
+            font-style: italic;
+        }
+        .sub-text { font-size: 1.5rem; margin-top: 10px; }
+
+        /* ฝั่งขวา: Card ลงทะเบียน */
+        .register-card {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 30px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .card-logo img { width: 70px; margin-bottom: 5px; }
+        .card-title { color: var(--green-dark); font-size: 1.6rem; margin-bottom: 20px; font-weight: 600; }
+
+        /* ===== FORM ELEMENTS ===== */
+        .input-group { position: relative; margin-bottom: 12px; }
+        .input-group input {
+            width: 100%;
+            padding: 12px 20px;
+            background: var(--cream-bg);
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        .input-group .icon {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+        }
+
+        /* แถบ Password Strength ตามรูป */
+        .pw-strength-container { padding: 0 10px; margin-bottom: 5px; }
+        .pw-strength-bar { 
+    height: 6px; 
+    background: #00cc00; 
+    border-radius: 10px; 
+    width: 0%;  /* เปลี่ยนจาก 100% เป็น 0% */
+    transition: width 0.3s ease; /* เพิ่ม animation ให้สวยขึ้น */
+}
+        .pw-hint { font-size: 0.75rem; color: #555; text-align: left; padding: 5px 10px; line-height: 1.2; }
+
+        /* Checkbox */
+        .checkbox-container { text-align: left; padding-left: 15px; margin: 10px 0; font-size: 0.85rem; color: var(--green-dark); }
+        .checkbox-item { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+        .checkbox-item input { width: 16px; height: 16px; cursor: pointer; }
+
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background: var(--green-primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-register:hover { background: var(--green-dark); }
+
+        .login-link { margin-top: 20px; font-size: 0.85rem; color: #555; }
+        .login-link span { color: var(--green-primary); cursor: pointer; text-decoration: underline; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo"><a href="Home.html"><img src="/icon/โลโก้.png"  alt="CAMP PA"></a></div>
+        <ul class="nav-links">
+
+            <li><a href="Home.html">หน้าแรก</a></li> 
+            <li><a href="rental.html">อุปกรณ์ให้เช่า</a></li> 
+            <li><a href="Home.html#how-to-rent">วิธีการเช่า</a></li> 
+            <li><a href="Home.html#about-us">เกี่ยวกับเรา</a></li> 
+            <li><a href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <div class="welcome-section">
+            <h1>พร้อมออกทริปแล้วหรือยัง?<br>ให้ Camp Pa ดูแลอุปกรณ์ให้คุณ</h1>
+            <p class="sub-text" style="margin-top: 120px;">วางแผนแคมป์ปิ้งง่าย ๆ เริ่มต้นที่นี่</p>
+            <div class="brand-name">CAMP PA</div>
+        </div>
+
+        <div class="register-card">
+            <div class="card-logo">
+                <img src="/icon/โลโก้.png" alt="Logo">
+            </div>
+            <h2 class="card-title">ลงทะเบียน</h2>
+
+            <form id="registerForm">
+    <div class="input-group">
+        <input type="text" id="reg-username" name="username" placeholder="ชื่อผู้ใช้" required>
+        <img src="/icon/Vector.png" class="icon" width="18">
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="reg-password" name="password" placeholder="รหัสผ่าน" required>
+        <img src="/icon/solar_eye-linear.png" class="icon" width="22" 
+             style="cursor: pointer;" onclick="togglePassword()">
+    </div>
+
+    <div class="pw-strength-container">
+        <div class="pw-strength-bar" id="strength-bar"></div>
+        <p class="pw-hint">ต้องมีอย่างน้อย 8 ตัวอักษร ตัวพิมพ์ใหญ่ ตัวเลข หรือสัญลักษณ์</p>
+    </div>
+
+    <div class="input-group">
+        <input type="email" id="reg-email" name="email" placeholder="อีเมล" required>
+    </div>
+
+    <div class="input-group">
+        <input type="tel" id="reg-phone" name="phone" placeholder="เบอร์โทรศัพท์" required>
+    </div>
+
+    <div class="checkbox-container">
+        <div class="checkbox-item">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">ยอมรับเงื่อนไขการใช้งาน</label>
+        </div>
+        <div class="checkbox-item">
+            <input type="checkbox" id="privacy" required>
+            <label for="privacy">ยอมรับนโยบายความเป็นส่วนตัว</label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn-register" id="submit-btn">สร้างบัญชี</button>
+
+    <div class="login-link">
+                    มีบัญชีอยู่แล้ว<br>
+                    <span onclick="location.href='login.html'">เข้าสู่ระบบ</span>
+                </div>
+</form>
+        </div>
+    </div>
+
+    <script>
+        function handleRegister() {
+            alert("ระบบกำลังส่งข้อมูลไปที่ Java Backend...");
+            // ใส่ Logic การ Fetch ข้อมูลไปที่ API ของคุณตรงนี้
+        }
+
+
+    const regForm = document.getElementById('registerForm');
+    const passInput = document.getElementById('reg-password');
+    const strengthBar = document.getElementById('strength-bar');
+
+    // 1. ฟังก์ชันสลับการมองเห็นรหัสผ่าน
+    function togglePassword() {
+        const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passInput.setAttribute('type', type);
+    }
+
+    // 2. ตรวจสอบความแรงของรหัสผ่าน (Real-time)
+    passInput.addEventListener('input', function() {
+        let score = 0;
+        const val = this.value;
+
+        if (val.length >= 8) score += 25;
+        if (/[A-Z]/.test(val)) score += 25;
+        if (/[0-9]/.test(val)) score += 25;
+        if (/[^A-Za-z0-9]/.test(val)) score += 25;
+
+        strengthBar.style.width = score + '%';
+
+        // เปลี่ยนสีตามคะแนน
+        if (score <= 25) strengthBar.style.backgroundColor = '#ff4d4d'; // แดง
+        else if (score <= 75) strengthBar.style.backgroundColor = '#ffd700'; // เหลือง
+        else strengthBar.style.backgroundColor = '#8ba53e'; // เขียว
+    });
+
+    // 3. จัดการตอนกดปุ่มสมัครสมาชิก
+    regForm.addEventListener('submit', async function(e) {
+        e.preventDefault(); // หยุดการ Refresh หน้าจอ
+
+        const username = document.getElementById('reg-username').value;
+        const email = document.getElementById('reg-email').value;
+        const phone = document.getElementById('reg-phone').value;
+        const password = passInput.value;
+
+        // เช็คความยาวรหัสผ่านอีกครั้ง
+        if (password.length < 8) {
+            alert("รหัสผ่านสั้นเกินไปครับ ต้องมีอย่างน้อย 8 ตัวอักษร");
+            return;
+        }
+
+        const submitBtn = document.getElementById('submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.innerText = "กำลังสร้างบัญชี...";
+
+        try {
+            const registerResult = await registerToBackend({ username, password, email, phone });
+            if (!registerResult.ok) {
+                alert(registerResult.message || "สมัครสมาชิกไม่สำเร็จ");
+                return;
+            }
+
+            const loginResult = await loginToBackend({ username, password });
+            if (loginResult && loginResult.token) {
+                localStorage.setItem("auth_token", loginResult.token);
+                localStorage.setItem("currentUser", loginResult.user.username);
+                localStorage.setItem("currentUserId", loginResult.user.id);
+            } else {
+                localStorage.setItem("currentUser", username);
+            }
+
+            alert("ยินดีต้อนรับคุณ " + username + " เข้าสู่ CAMP PA!");
+            window.location.href = "Home.html";
+        } catch (error) {
+            console.error("Register Error:", error);
+            alert("เชื่อมต่อระบบสมัครสมาชิกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "สร้างบัญชี";
+        }
+    });
+        
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////
+/*หน้า Register (ส่งข้อมูลผู้ใช้ใหม่)*/
+    // ฟังก์ชันส่งข้อมูลไปหา Java
+async function registerToBackend(userData) {
+    try {
+        const response = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(userData)
+        });
+        const contentType = response.headers.get("content-type") || "";
+        const result = contentType.includes("application/json") ? await response.json() : { message: await response.text() };
+        return { ok: response.ok, ...result };
+    } catch (error) {
+        console.error("การเชื่อมต่อล้มเหลว:", error);
+        return { ok: false, message: "เชื่อมต่อ backend ไม่สำเร็จ" };
+    }
+}
+
+async function loginToBackend(credentials) {
+    const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials)
+    });
+    return response.ok ? await response.json() : null;
+}
+    </script>
+    <script src="/assets/js/site-actions.js"></script>
+</body>
+</html>
+
+

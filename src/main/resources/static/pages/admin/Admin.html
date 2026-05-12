@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ผู้ดูแลระบบ | CAMP PA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+    <nav class="topbar">
+        <a class="brand" href="Admin.html#home">
+            <img src="/icon/โลโก้.png" alt="CAMP PA">
+            <strong>CAMP PA Admin</strong>
+        </a>
+        <div class="toplinks">
+            <button id="logoutBtn" type="button">ออกจากระบบ</button>
+        </div>
+    </nav>
+
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="sidebar-title">
+                <strong>Admin Console</strong>
+                <span id="adminName">admin</span>
+                <span id="adminTopName" class="sr-only">admin</span>
+            </div>
+            <button class="side-item active" data-section="home">ภาพรวม</button>
+            <button class="side-item" data-section="queueToday">คิววันนี้</button>
+            <button class="side-item" data-section="queueUpcoming">จองล่วงหน้า</button>
+            <button class="side-item" data-section="queueOverdue">เกินกำหนดคืน</button>
+            <button class="side-item" data-section="stock">คลังอุปกรณ์</button>
+            <button class="side-item" data-section="customers">ลูกค้า</button>
+            <button class="side-item" data-section="chat">ข้อความลูกค้า</button>
+            <button class="side-item" data-section="revenue">รายได้</button>
+            <button class="side-item" data-section="reviews">จัดการรีวิว</button>
+            <button class="side-item" data-section="notifications">แจ้งเตือน</button>
+        </aside>
+
+        <main class="content">
+            <section id="home" class="panel-section active">
+                <div class="page-head">
+                    <div>
+                        <h1>ภาพรวมระบบ</h1>
+                        <p id="todayText">กำลังโหลดวันที่...</p>
+                    </div>
+                    <button class="primary-action" data-refresh>รีเฟรช</button>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card"><span>จองวันนี้</span><strong id="statToday">-</strong></article>
+                    <article class="stat-card"><span>ต้องส่งวันนี้</span><strong id="statSend">-</strong></article>
+                    <article class="stat-card"><span>ต้องรับคืนวันนี้</span><strong id="statReturn">-</strong></article>
+                    <article class="stat-card danger"><span>เกินกำหนด</span><strong id="statOverdue">-</strong></article>
+                </div>
+
+                <div class="table-card">
+                    <div class="card-head">
+                        <h2>คิววันนี้</h2>
+                        <span class="card-count" id="homeQueueCount">- รายการ</span>
+                    </div>
+                    <div id="homeQueue" class="list-area"></div>
+                </div>
+            </section>
+
+            <section id="queueToday" class="panel-section">
+                <div class="page-head"><h1>คิววันนี้</h1><button class="primary-action" data-refresh>รีเฟรช</button></div>
+                <div id="queueTodayList" class="list-area"></div>
+            </section>
+
+            <section id="queueUpcoming" class="panel-section">
+                <div class="page-head"><h1>จองล่วงหน้า</h1><button class="primary-action" data-refresh>รีเฟรช</button></div>
+                <div id="queueUpcomingList" class="list-area"></div>
+            </section>
+
+            <section id="queueOverdue" class="panel-section">
+                <div class="page-head"><h1>เกินกำหนดคืน</h1><button class="primary-action" data-refresh>รีเฟรช</button></div>
+                <div id="queueOverdueList" class="list-area"></div>
+            </section>
+
+            <section id="stock" class="panel-section">
+                <div class="page-head"><h1>คลังอุปกรณ์</h1><button class="primary-action" id="newStockBtn" type="button">เพิ่มอุปกรณ์</button></div>
+                <div class="table-card overflow">
+                    <table>
+                        <thead><tr><th>สินค้า</th><th>หมวด</th><th>ราคา/วัน</th><th>สต็อก</th><th>แนะนำ</th><th></th></tr></thead>
+                        <tbody id="stockBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="customers" class="panel-section">
+                <div class="page-head"><h1>ลูกค้า</h1><button class="primary-action" data-refresh>รีเฟรช</button></div>
+                <div class="table-card overflow">
+                    <table>
+                        <thead><tr><th>ชื่อผู้ใช้</th><th>อีเมล</th><th>โทรศัพท์</th><th>แต้ม</th><th>สิทธิ์</th><th></th></tr></thead>
+                        <tbody id="customerBody"></tbody>
+                    </table>
+                </div>
+                <div class="table-card overflow" id="historyCard" hidden>
+                    <div class="card-head"><h2 id="historyTitle">ประวัติการเช่า</h2></div>
+                    <table>
+                        <thead><tr><th>เลขจอง</th><th>อุปกรณ์</th><th>วันรับ</th><th>วันคืน</th><th>ยอดรวม</th><th>สถานะ</th></tr></thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="revenue" class="panel-section">
+                <div class="page-head"><h1>รายได้</h1><button class="primary-action" data-refresh>รีเฟรช</button></div>
+                <div class="stats-grid">
+                    <article class="stat-card"><span>รายได้ทั้งหมด</span><strong id="revTotal">-</strong></article>
+                    <article class="stat-card"><span>เดือนนี้</span><strong id="revMonth">-</strong></article>
+                    <article class="stat-card"><span>รายการทั้งหมด</span><strong id="revBookings">-</strong></article>
+                    <article class="stat-card"><span>กำลังเช่า</span><strong id="revActive">-</strong></article>
+                </div>
+                <div class="table-card"><div class="card-head"><h2>รายได้รายเดือน</h2></div><div id="monthlyChart" class="bar-chart"></div></div>
+            </section>
+
+            <section id="chat" class="panel-section">
+                <div class="page-head"><h1>ข้อความลูกค้า</h1><button class="primary-action" data-refresh>รีเฟรช</button></div>
+                <div class="table-card" style="display:grid;grid-template-columns:minmax(180px,280px) 1fr;gap:16px;">
+                    <div id="chatRoomList" class="list-area"></div>
+                    <div>
+                        <div id="chatMessageList" class="list-area" style="min-height:320px;max-height:460px;overflow:auto;"></div>
+                        <div style="display:flex;gap:10px;margin-top:12px;">
+                            <input id="chatReplyInput" placeholder="พิมพ์ข้อความตอบกลับ..." style="flex:1;padding:12px;border:1px solid #ddd;border-radius:8px;font-family:Kanit,sans-serif;">
+                            <button id="chatSendBtn" class="primary-action" type="button">ส่ง</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reviews" class="panel-section">
+                <div class="page-head"><h1>จัดการรีวิว</h1><button class="primary-action" data-refresh>รีเฟรช</button></div>
+                <div class="table-card overflow">
+                    <table>
+                        <thead><tr><th>วันที่</th><th>ลูกค้า</th><th>อุปกรณ์</th><th>คะแนน</th><th>ความคิดเห็น</th><th>สถานะ</th><th></th></tr></thead>
+                        <tbody id="reviewBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="notifications" class="panel-section">
+                <div class="page-head"><h1>แจ้งเตือน</h1><button class="primary-action" data-refresh>รีเฟรช</button></div>
+                <div id="notificationList" class="list-area"></div>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="stockDialog">
+        <form method="dialog" id="stockForm" class="dialog-form">
+            <h2 id="stockDialogTitle">เพิ่มอุปกรณ์</h2>
+            <input type="hidden" id="stockId">
+            <label>ชื่ออุปกรณ์<input id="stockName" required></label>
+            <label>หมวดหมู่<input id="stockCategory"></label>
+            <div class="two-cols">
+                <label>ราคา/วัน<input id="stockPrice" type="number" min="0" step="0.01" required></label>
+                <label>สต็อก<input id="stockQty" type="number" min="0" required></label>
+            </div>
+            <label>รูปภาพ URL<input id="stockImage" placeholder="/icon/TENT.jpg"></label>
+            <label>อัปโหลดรูปภาพ<input id="stockImageFile" type="file" accept="image/*"></label>
+            <img id="stockImagePreview" class="stock-image-preview" src="/icon/TENT.jpg" alt="">
+            <label>รายละเอียด<textarea id="stockDescription" rows="3"></textarea></label>
+            <label class="check-row"><input id="stockFeatured" type="checkbox"> แสดงในหน้าแนะนำ</label>
+            <div class="dialog-actions">
+                <button type="button" id="cancelStockBtn">ยกเลิก</button>
+                <button type="submit" class="primary-action">บันทึก</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/assets/js/admin.js"></script>
+</body>
+</html>

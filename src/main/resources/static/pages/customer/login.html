@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMP PA - เข้าสู่ระบบ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+      function togglePassword() {
+    const passwordField = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    if (passwordField.type === "password") {
+        // เปลี่ยนเป็นโชว์รหัส
+        passwordField.type = "text";
+        // (ทางเลือก) ถ้าคุณมีรูปไอคอน "ลูกตาปิด" ก็เปลี่ยนตรงนี้ได้
+        // eyeIcon.src = "/icon/eye-off.png"; 
+    } else {
+        // เปลี่ยนกลับเป็นซ่อนรหัส
+        passwordField.type = "password";
+        // eyeIcon.src = "/icon/solar_eye-linear.png";
+    }
+}
+    </script>
+    <style>
+        :root {
+            --green-primary: #8ba53e;
+            --green-dark: #2d3e1d;
+            --cream-bg: #f5f1e8;
+            --text-gray: #666;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+
+        body {
+            background: url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=2070') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVBAR ===== */
+
+       nav {
+            background: #8ba53e; 
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            color: white;
+            z-index: 1000;
+        }
+        .nav-logo img { height: 45px; width: auto; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.9rem; font-weight: 300; }
+
+        /* ===== LOGIN CARD ===== */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            display: flex;
+            width: 900px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ฝั่งซ้าย: รูปภาพ */
+        .login-image {
+            flex: 1.2;
+            background: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=2070') center/cover;
+            position: relative;
+        }
+
+        /* ฝั่งขวา: ฟอร์ม */
+        .login-form-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .logo-box img { width: 80px; margin-bottom: 10px; }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #fdfaf3;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .input-group .icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--green-primary);
+        }
+
+        .forgot-pass {
+            text-align: left;
+            font-size: 0.8rem;
+            color: var(--green-primary);
+            margin: -5px 0 15px 15px;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--green-primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .divider { font-size: 0.8rem; color: #888; margin-bottom: 15px; position: relative; }
+
+        .btn-social {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        /* ส่วนข้อความด้านล่างฟอร์ม */
+.register-text { 
+    font-size: 0.8rem; 
+    margin-top: 10px; 
+    color: #555; 
+}
+
+/* แก้ไข Tag <a> ให้เป็นสีเขียวตามธีม */
+.register-text a { 
+    color: var(--green-primary); /* ใช้สีเขียวที่เราตั้งไว้ใน :root */
+    font-weight: 500; 
+    text-decoration: underline; /* ขีดเส้นใต้ */
+    cursor: pointer; 
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo"><a href="Home.html"><img src="/icon/โลโก้.png"  alt="CAMP PA"></a></div>
+        <ul class="nav-links">
+            <li><a href="Home.html">หน้าแรก</a></li> 
+            <li><a href="rental.html">อุปกรณ์ให้เช่า</a></li> 
+            <li><a href="Home.html#how-to-rent">วิธีการเช่า</a></li> 
+            <li><a href="Home.html#about-us">เกี่ยวกับเรา</a></li> 
+            <li><a href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        <div class="login-card">
+            <div class="login-image"></div>
+
+            <div class="login-form-section">
+                
+                <div class="logo-box">
+                    <img src="/icon/โลโก้.png" alt="CAMP PA Logo" style="width: 80px;">
+                </div>
+
+<form id="loginForm">
+    <div class="input-group">
+        <input type="text" id="username" placeholder="ชื่อผู้ใช้" required>
+        <span class="icon">
+            <img src="/icon/Vector.png" alt="User Icon" style="width: 18px;">
+        </span>
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="password" placeholder="รหัสผ่าน" required>
+        <span class="icon" onclick="togglePassword()" style="cursor: pointer;">
+            <img src="/icon/solar_eye-linear.png" alt="Eye Icon" id="eye-icon" style="width: 21px;">
+        </span>
+    </div>
+    
+    <div class="forgot-pass" style="cursor: pointer;">ลืมรหัสผ่าน?</div>
+
+    <button type="submit" class="btn-submit">เข้าสู่ระบบ</button>
+    
+    <div class="divider">หรือ</div>
+
+    <button type="button" class="btn-social">
+      <img src="/icon/ic_baseline-phone.png" width="15"> เข้าสู่ระบบด้วยเบอร์โทรศัพท์
+    </button>
+    <button type="button" class="btn-social">
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" width="15"> เข้าสู่ระบบด้วย Google
+    </button>
+
+    <div class="register-text">ยังไม่มีบัญชี? <a href="Register.html">สร้างบัญชี</a></div>
+</form>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+    const passwordInput = document.getElementById('password');
+
+    // 1. ฟังก์ชันเปิด-ปิดตาดูรหัสผ่าน
+    function togglePassword() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        // เพิ่มลูกเล่น: ปรับความโปร่งใสของไอคอนเมื่อเปิดตา
+        document.getElementById('eye-icon').style.opacity = type === 'text' ? '0.5' : '1';
+    }
+
+    // 2. ฟังก์ชันตรวจสอบการเข้าสู่ระบบ
+    loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault(); // ป้องกันการ Refresh หน้า
+
+        const inputUser = document.getElementById('username').value.trim();
+        const inputPass = document.getElementById('password').value;
+
+        try {
+            const result = await loginToBackend({ username: inputUser, password: inputPass });
+            const role = (result.user && result.user.role ? result.user.role : "USER").toUpperCase();
+            localStorage.setItem("auth_token", result.token);
+            localStorage.setItem("currentUser", result.user.username);
+            localStorage.setItem("currentUserId", result.user.id);
+            localStorage.setItem("currentRole", role);
+            localStorage.setItem("isAdmin", role === "ADMIN" ? "true" : "false");
+
+            alert(role === "ADMIN" ? "เข้าสู่ระบบผู้ดูแลระบบสำเร็จ" : (result.message || "เข้าสู่ระบบสำเร็จ"));
+            window.location.href = role === "ADMIN"
+                ? "/pages/admin/Admin.html"
+                : (role === "STAFF" ? "/pages/staff/Staff.html" : "Home.html");
+        } catch (error) {
+            console.error("Login Error:", error);
+            alert("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง");
+        }
+    });
+
+
+
+
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+    /*หน้า Login (ตรวจสอบสิทธิ์)*/
+        // ฟังก์ชันส่งข้อมูลไปหา Java Backend
+       async function loginToBackend(credentials) {
+    try {
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(credentials)
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Login failed");
+        }
+        return result;
+    } catch (error) {
+        console.error("Login Error:", error);
+        throw error;
+    }
+}
+    </script>
+    <script src="/assets/js/site-actions.js"></script>
+</body>
+</html>
+
+
